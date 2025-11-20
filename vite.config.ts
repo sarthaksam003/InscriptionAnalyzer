@@ -11,9 +11,8 @@ export default defineConfig({
     strictPort: true,
   },
   server: {
-    host: true,
+    host: 'localhost',
     port: 3000,
-    origin: 'http://0.0.0.0:3000',
     strictPort: true,
     allowedHosts: [
       "7a93b4c1bde2.ngrok-free.app",

@@ -9,7 +9,7 @@ import Gallery from "@views/Gallery/Gallery";
 import Profile from "@views/Profile/Profile";
 import Setting from "@views/Setting/Setting";
 import { Navigate } from "react-router-dom";
-
+import ParallaxHome from "@/views/Home/ParallaxHome";
 const MainRoutes = {
   path: '/',
   element: <BaseLayout />,
@@ -17,71 +17,72 @@ const MainRoutes = {
     {
       index: true,
       element: (
-        <ProtectedRoute>
+        // <ProtectedRoute>
           <Navigate to="home" replace />
-        </ProtectedRoute>
+        // </ProtectedRoute>
       )
     },
     {
       path: 'home',
       element: (
+        // <ParallaxHome />
         <HomePage />
       )
     },
     {
       path: 'Feed',
       element: (
-        <ProtectedRoute>
+        // <ProtectedRoute>
           <Feed />
-        </ProtectedRoute>
+        // </ProtectedRoute>
       )
     },
     {
       path: 'upload',
       element: (
-        <ProtectedRoute>
+        // <ProtectedRoute>
           <Upload />
-        </ProtectedRoute>
+        // </ProtectedRoute>
       )
     },
     {
       path: 'Feed/:id',
       element: (
-        <ProtectedRoute>
+        // <ProtectedRoute>
           <InscriptionDetails />
-        </ProtectedRoute>
+        // </ProtectedRoute>
       )
     },
     {
       path: 'settings',
       element: (
-        <ProtectedRoute>
+        // <ProtectedRoute>
           <Setting />
-        </ProtectedRoute>
+        // </ProtectedRoute>
       )
     },
     {
       path: 'profile',
       element: (
-        <ProtectedRoute>
+        // <ProtectedRoute>
           <Profile />
-        </ProtectedRoute>
+        // </ProtectedRoute>
       )
     },
     {
       path: 'photos',
       element: (
-        <ProtectedRoute>
+        // <ProtectedRoute>
           <Gallery />
-        </ProtectedRoute>
+        // </ProtectedRoute>
       )
     },
     {
       path: 'login',
       element: (
-        <PublicRoute>
+        // <PublicRoute>
           <AuthPage />
-        </PublicRoute>
+        // </PublicRoute>
       )
     }
   ]
