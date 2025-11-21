@@ -23,10 +23,18 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    // tailwindcss({
+    //   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+    // }),
   ],
+  css: {
+    modules: {
+      localsConvention: 'camelCase',
+    }
+  },
   resolve: {
     alias: {
-      '@': path.resolve(__dirname,'./src'),
+      '@': path.resolve(__dirname, './src'),
       '@api': path.resolve(__dirname, './src/api'),
       '@assets': path.resolve(__dirname, './src/assets'),
       '@components': path.resolve(__dirname, './src/components'),

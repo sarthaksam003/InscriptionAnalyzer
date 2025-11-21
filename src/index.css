@@ -1,6 +1,4 @@
-@import 'tailwindcss';
-
-
+@import "tailwindcss";
 
 @theme {
   /* Primary colors */
@@ -39,15 +37,6 @@
 
 .floating-navbar {
   border-radius: 30px;
-}
-
-.navbar-shadow {
-  /* box-shadow: rgba(0, 0, 0, 0.5) 0px 5px 15px;
-  background: inherit;
-  box-shadow: rgba(0, 0, 0, 0.5) 0px 5px 15px; */
-
-  /* background: #0A0032; */
-  /* background: linear-gradient(to right, #000147, #1BADD9); */
 }
 
 .card-shadow {

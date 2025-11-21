@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import logo from "@assets/Frame1.png"
 import { NavLink } from "react-router-dom";
 import { isAuthenticated, logout } from "@/utils/auth";
@@ -10,8 +10,13 @@ interface NavItem {
     label: string;
     end?: boolean;
 }
+interface NavProps {
+    // Specify the expected type for scrollToSection:
+    // It is a function that takes one argument (likely a number) and returns nothing (void).
+    scrollToSection: (position: number) => void;
+}
 
-const Nav: React.FC = ({ scrollToSection }) => {
+const Nav: React.FC<NavProps> = ({ scrollToSection }) => {
     const authenticated = isAuthenticated();
 
 
@@ -70,7 +75,7 @@ const Nav: React.FC = ({ scrollToSection }) => {
                                             <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(165) }}><a className="footer-link-item-anchor transition-colors">Home</a></li>
                                             <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(900) }}><a className="footer-link-item-anchor transition-colors">Featured Discoveries</a></li>
                                             <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(1540) }}><a className="footer-link-item-anchor transition-colors">How it works</a></li>
-                                            <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(2120) }}><a className="footer-link-item-anchor transition-colors">Recent Discoveries</a></li>
+                                            <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(2140) }}><a className="footer-link-item-anchor transition-colors">Recent Discoveries</a></li>
                                             <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(2940) }}><a className="footer-link-item-anchor transition-colors">Community</a></li>
                                             <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(3570) }}><a className="footer-link-item-anchor transition-colors">Get Started</a></li>
                                         </ul>

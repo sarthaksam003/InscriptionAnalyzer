@@ -1,15 +1,15 @@
 import type React from "react";
-import HeroSection from "./HeroSection";
+// import HeroSection from "./HeroSection";
 import HeroSection1 from "./HeroSection1";
 import Statistics from "./Statistics";
 import FeaturedInscriptionsCarousel from "./FeaturedInscriptionsCarousel";
-import HowItWork from "./HowItWork";
+// import HowItWork from "./HowItWork";
 import HowItWork1 from "./HowItWork1";
 import ReactActivity from "./RecentActivity";
 import WhyJoinSection from "./WhyJoinSection";
-import CallToAction from "./CallToAction";
+// import CallToAction from "./CallToAction";
 import CallToAction1 from "./CallToAction1";
-import Footer from "./Footer";
+// import Footer from "./Footer";
 import FadeInWrapper from "../../components/FadeInWrapper";
 import "../../styles/fadeIn.css";
 

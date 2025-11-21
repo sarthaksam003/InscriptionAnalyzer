@@ -1,4 +1,4 @@
-import { Calendar, ChevronRight, Eye, Heart, MapPin, MessageCircle } from "lucide-react"
+import { ChevronRight } from "lucide-react"
 import { useEffect, useState } from "react";
 import img1 from "@assets/AncientSanskritStoneInsc.webp"
 import img2 from "@assets/tamilCopperPlate.avif"

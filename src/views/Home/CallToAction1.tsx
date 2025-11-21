@@ -1,7 +1,7 @@
 import type React from "react";
 import { NavLink } from "react-router-dom";
-import { Parallax } from "react-parallax";
-import banner3 from "@assets/banner3.jpg";
+// import { Parallax } from "react-parallax";
+// import banner3 from "@assets/banner3.jpg";
 const CallToAction: React.FC = () => {
     return (
         // <Parallax className="my-20" blur={0} bgImage={banner3} bgImageAlt="the cat" strength={600} style={{ borderRadius: "30px" }}>

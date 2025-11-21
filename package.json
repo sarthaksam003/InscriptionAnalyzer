@@ -28,7 +28,6 @@
     "@mui/material": "^7.3.0",
     "@mui/styled-engine-sc": "^7.3.0",
     "@react-oauth/google": "^0.12.2",
-    "@tailwindcss/vite": "^4.1.11",
     "@types/js-cookie": "^3.0.6",
     "framer-motion": "^12.23.12",
     "js-cookie": "^3.0.5",
@@ -43,15 +42,15 @@
     "react-spinners": "^0.17.0",
     "serve": "^14.2.4",
     "simple-parallax-js": "^6.3.3",
-    "styled-components": "^6.1.19",
-    "tailwindcss": "^4.1.12"
+    "styled-components": "^6.1.19"
   },
   "devDependencies": {
     "@eslint/js": "^9.30.1",
+    "@tailwindcss/vite": "^4.0.0-beta.7",
     "@types/node": "^24.2.1",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
-    "@vitejs/plugin-react-swc": "^3.10.2",
+    "@vitejs/plugin-react-swc": "^3.11.0",
     "eslint": "^9.30.1",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^5.2.0",
@@ -61,8 +60,9 @@
     "jiti": "^2.5.1",
     "postcss-prefix-selector": "^2.1.1",
     "prettier": "^3.6.2",
+    "tailwindcss": "^4.0.0-beta.7",
     "typescript": "~5.8.3",
     "typescript-eslint": "^8.35.1",
-    "vite": "^7.0.4"
+    "vite": "^6.4.1"
   }
 }

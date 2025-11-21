@@ -1,7 +1,7 @@
 import { BookOpen, Camera, Users } from "lucide-react";
 import InfoCard from "./InfoCard.jsx";
-import { Parallax } from "react-parallax";
-import banner2 from "@assets/banner2.jpg";
+// import { Parallax } from "react-parallax";
+// import banner2 from "@assets/banner2.jpg";
 const HowItWork = () => {
     const cardContents = [{
         title: "Discover & Upload",
