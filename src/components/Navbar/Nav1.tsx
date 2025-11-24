@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import logo from "@assets/Frame1.png"
 import { NavLink } from "react-router-dom";
 import { isAuthenticated, logout } from "@/utils/auth";
-import { Menu } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import meityLogo from "@assets/meitylogo2.png";
 
 interface NavItem {
@@ -11,14 +11,13 @@ interface NavItem {
     end?: boolean;
 }
 interface NavProps {
-    // Specify the expected type for scrollToSection:
-    // It is a function that takes one argument (likely a number) and returns nothing (void).
     scrollToSection: (position: number) => void;
 }
 
 const Nav: React.FC<NavProps> = ({ scrollToSection }) => {
     const authenticated = isAuthenticated();
-
+    const [mobileNavbarOpen, setMobileNavbarOpen] = useState(false);
+    const [isClosing, setIsClosing] = useState(false);
 
     const protectedLinks: NavItem[] = [
         { path: "/home", label: "Home", end: true },
@@ -27,9 +26,7 @@ const Nav: React.FC<NavProps> = ({ scrollToSection }) => {
         { path: "/profile", label: "Profile", end: true },
     ];
 
-    const publicLinks: NavItem[] = [
-        // { path: "/login", label: "Login", end: true },
-    ];
+    const publicLinks: NavItem[] = [];
 
     const linksToShow = authenticated ? protectedLinks : publicLinks;
     const [scrollPosition, setScrollPosition] = useState(0);
@@ -38,98 +35,130 @@ const Nav: React.FC<NavProps> = ({ scrollToSection }) => {
         setScrollPosition(window.scrollY);
     };
 
-    useEffect(() => {
-        // Add the event listener when the component mounts
-        window.addEventListener('scroll', handleScroll);
+    const openMobileNavbarHandler = () => {
+        if (mobileNavbarOpen) {
+            // If closing, trigger the closing animation
+            setIsClosing(true);
+            setTimeout(() => {
+                setMobileNavbarOpen(false);
+                setIsClosing(false);
+            }, 300); // Match this with your animation duration
+        } else {
+            // If opening, just open it
+            setMobileNavbarOpen(true);
+        }
+    }
 
-        // Remove the event listener when the component unmounts
+    const handleNavClick = (position: number) => {
+        setIsClosing(true);
+        setTimeout(() => {
+            setMobileNavbarOpen(false);
+            setIsClosing(false);
+            scrollToSection(position);
+        }, 300);
+    }
+
+    useEffect(() => {
+        window.addEventListener('scroll', handleScroll);
         return () => {
             window.removeEventListener('scroll', handleScroll);
         };
-
-    }, []); // Empty dependency array ensures the effect runs only once on mount and unmount
+    }, []);
 
     return (
-        <div className="navbar-gradient">
-            <div className="mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between py-6">
-                {/* <img src={logo} alt="company Logo" className="h-11" /> */}
-                <NavLink to="/home" className="flex items-center space-x-3">
-                    <img src={logo} alt="company Logo" className="h-11" />
-                    <div>
-                        <h1 className="text-xl font-bold text-primary-text">Inscriptions Platform</h1>
-                        <p className="text-sm text-primary-text">C-DAC Bangalore</p>
-                    </div>
-                </NavLink>
-                <img src={meityLogo} alt="company Logo" className="h-18" />
-
-            </div>
-            <hr className="border-t border-white opacity-60" />
-            <div className="navbar-gradient" style={{ width: "100%", display: "flex", justifyContent: "center" }}>
-                <nav className={`top-0 z-50 text-secondary-text navbar-shadow ${scrollPosition > 64 ? "navscrollbehavior" : "w-100C"}`} style={{ backgroundColor: "transparent" }} >
-                    <div className=" mx-auto px-4 sm:px-6 lg:px-8">
-                        <div className="flex items-center justify-between h-16">
-                            <NavLink to="/home" className="flex items-center space-x-3 nav-focus-styling">
-                                {authenticated ? "" : (
-                                    <div className="pt-2 navbar-list" style={{ userSelect: "none" }}>
-                                        <ul className="space-y-2 flex-row text-white footer-links" style={{ display: "flex", flexDirection: "row", gap: "1rem" }}>
-                                            <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(165) }}><a className="footer-link-item-anchor transition-colors">Home</a></li>
-                                            <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(900) }}><a className="footer-link-item-anchor transition-colors">Featured Discoveries</a></li>
-                                            <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(1540) }}><a className="footer-link-item-anchor transition-colors">How it works</a></li>
-                                            <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(2140) }}><a className="footer-link-item-anchor transition-colors">Recent Discoveries</a></li>
-                                            <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(2940) }}><a className="footer-link-item-anchor transition-colors">Community</a></li>
-                                            <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(3570) }}><a className="footer-link-item-anchor transition-colors">Get Started</a></li>
-                                        </ul>
-
+        <>
+            <div className="navbar-gradient">
+                <div className="mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between py-6">
+                    <NavLink to="/home" className="flex items-center space-x-3">
+                        <img src={logo} alt="company Logo" className="h-11" />
+                        <div>
+                            <h1 className="text-xl font-bold text-primary-text">Inscriptions Platform</h1>
+                            <p className="text-sm text-primary-text">C-DAC Bangalore</p>
+                        </div>
+                    </NavLink>
+                    <img src={meityLogo} alt="company Logo" className="h-18" />
+                </div>
+                <hr className="border-t border-white opacity-60" />
+                <div className="navbar-gradient" style={{ width: "100%", display: "flex", justifyContent: "center" }}>
+                    <nav className={`top-0 z-50 text-secondary-text navbar-shadow ${scrollPosition > 64 ? "navscrollbehavior" : "w-100C"}`} style={{ backgroundColor: "transparent" }} >
+                        <div className=" mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="flex items-center justify-between h-16">
+                                <NavLink to="/home" className="flex items-center space-x-3 nav-focus-styling">
+                                    {authenticated ? "" : (
+                                        <div className="pt-2 navbar-list" style={{ userSelect: "none" }}>
+                                            <ul className="space-y-2 flex-row text-white footer-links" style={{ display: "flex", flexDirection: "row", gap: "1rem" }}>
+                                                <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(165) }}><a className="footer-link-item-anchor transition-colors">Home</a></li>
+                                                <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(900) }}><a className="footer-link-item-anchor transition-colors">Featured Discoveries</a></li>
+                                                <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(1540) }}><a className="footer-link-item-anchor transition-colors">How it works</a></li>
+                                                <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(2140) }}><a className="footer-link-item-anchor transition-colors">Recent Discoveries</a></li>
+                                                <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(2940) }}><a className="footer-link-item-anchor transition-colors">Community</a></li>
+                                                <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(3570) }}><a className="footer-link-item-anchor transition-colors">Get Started</a></li>
+                                            </ul>
+                                        </div>
+                                    )}
+                                    {mobileNavbarOpen ? <X onClick={openMobileNavbarHandler}/> :
+                                        <Menu className="hamburger-icon" onClick={openMobileNavbarHandler} />
+                                    }
+                                </NavLink>
+                                <div className="hidden md:flex space-x-6">
+                                    {linksToShow.map(({ path, label, end }) => (
+                                        <NavLink
+                                            key={path}
+                                            to={path}
+                                            end={end}
+                                            className={({ isActive }) =>
+                                                `hover:text-primary-dark transition-colors ${isActive ? "text-primary-dark font-semibold" : ""
+                                                }`
+                                            }
+                                        >
+                                            {label}
+                                        </NavLink>
+                                    ))}
+                                </div>
+                                <div className="flex justify-between items-center space-x-3">
+                                    <div className="ps-4 flex items-center justify-between">
+                                        {authenticated && (
+                                            <button
+                                                onClick={logout}
+                                                className="bg-primary-dark cursor-pointer hover:bg-primary/80 px-4 py-2 rounded-lg font-medium transition-colors"
+                                                style={{ border: "0.1rem solid white" }}
+                                            >
+                                                Logout
+                                            </button>
+                                        )}
+                                        {!authenticated && (
+                                            <button
+                                                onClick={logout}
+                                                className="bg-primary-light cursor-pointer text-primary-text hover:bg-primary/80 px-4 py-2 rounded-lg font-medium transition-colors"
+                                                style={{ border: "0.1rem solid white" }}
+                                            >
+                                                Login
+                                            </button>
+                                        )}
                                     </div>
-
-                                )}
-                                <Menu className="hamburger-icon" />
-                            </NavLink>
-                            <div className="hidden md:flex space-x-6">
-                                {linksToShow.map(({ path, label, end }) => (
-                                    <NavLink
-                                        key={path}
-                                        to={path}
-                                        end={end}
-                                        className={({ isActive }) =>
-                                            `hover:text-primary-dark transition-colors ${isActive ? "text-primary-dark font-semibold" : ""
-                                            }`
-                                        }
-                                    >
-                                        {label}
-                                    </NavLink>
-                                ))}
-                            </div>
-                            <div className="flex justify-between items-center space-x-3">
-                                <div className="ps-4 flex items-center justify-between">
-
-                                    {authenticated && (
-                                        <button
-                                            onClick={logout}
-                                            className="bg-primary-dark cursor-pointer hover:bg-primary/80 px-4 py-2 rounded-lg font-medium transition-colors"
-                                            style={{ border: "0.1rem solid white" }}
-                                        >
-                                            Logout
-                                        </button>
-                                    )}
-                                    {!authenticated && (
-                                        <button
-                                            onClick={logout}
-                                            className="bg-primary-light cursor-pointer text-primary-text hover:bg-primary/80 px-4 py-2 rounded-lg font-medium transition-colors"
-                                            style={{ border: "0.1rem solid white" }}
-
-                                        >
-                                            Login
-                                        </button>
-                                    )}
-                                    {/* <Menu size={0} className="hamburger-icon ms-2" /> */}
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </nav>
+                        {mobileNavbarOpen &&
+                            <div className={`mobile-navbar ${isClosing ? 'mobile-navbar-closing' : ''}`}>
+                                {authenticated ? "" : (
+                                    <div className="pt-2 ">
+                                        <ul className="mt-15 space-y-10 flex flex-col items-center text-white">
+                                            <li className="footer-link-items cursor-pointer" onClick={() => handleNavClick(0)}><a className="footer-link-item-anchor transition-colors">Home</a></li>
+                                            <li className="footer-link-items cursor-pointer" onClick={() => handleNavClick(1100)}><a className="footer-link-item-anchor transition-colors">Featured Discoveries</a></li>
+                                            <li className="footer-link-items cursor-pointer" onClick={() => handleNavClick(2080)}><a className="footer-link-item-anchor transition-colors">How it works</a></li>
+                                            <li className="footer-link-items cursor-pointer" onClick={() => handleNavClick(3200)}><a className="footer-link-item-anchor transition-colors">Recent Discoveries</a></li>
+                                            <li className="footer-link-items cursor-pointer" onClick={() => handleNavClick(4500)}><a className="footer-link-item-anchor transition-colors">Community</a></li>
+                                            <li className="footer-link-items cursor-pointer" onClick={() => handleNavClick(5725)}><a className="footer-link-item-anchor transition-colors">Get Started</a></li>
+                                        </ul>
+                                    </div>
+                                )}
+                            </div>
+                        }
+                    </nav>
+                </div>
             </div>
-        </div>
+        </>
     )
 }
 

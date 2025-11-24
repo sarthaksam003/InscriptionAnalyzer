@@ -119,12 +119,45 @@
   display: none !important;
 }
 
+.mobile-navbar {
+  height: 100vh;
+  width: 100%;
+  position: fixed;
+  z-index: 999;
+  background: linear-gradient(to right, rgba(0, 1, 71, 1) 0%, rgb(22, 24, 157) 33%, rgb(51, 53, 154) 66%, #000147 100%);
+  overflow: hidden;
+  animation: mobile-navbar-slide-right 0.3s ease-in-out;
+}
+
+/* Closing animation */
+.mobile-navbar-closing {
+  animation: mobile-navbar-slide-left 0.3s ease-in-out;
+}
+
+/* Opening animation - slide in from left */
+@keyframes mobile-navbar-slide-right {
+  from {
+    transform: translateX(-30rem);
+  }
+  to {
+    transform: translateX(0rem);
+  }
+}
+
+/* Closing animation - slide out to left */
+@keyframes mobile-navbar-slide-left {
+  from {
+    transform: translateX(0rem);
+  }
+  to {
+    transform: translateX(-30rem);
+  }
+}
 
 @keyframes navbarFloatingDown {
   from {
     transform: translateY(0rem);
   }
-
   to {
     transform: translateY(2rem);
   }
@@ -138,11 +171,20 @@
   display: inline-block !important;
 }
 
-@media screen and (max-width: 441px) {
+.navbar-list-mob {
+  display: none !important;
+}
 
+@media screen and (max-width: 441px) {
   .navbar-list {
     display: none !important;
-    border: 2px solid red;
+  }
+
+  .navbar-list-mob {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center;
+    height: 100%;
   }
 
   .navbarCdacLogo {
@@ -150,7 +192,6 @@
   }
 
   .navscrollbehavior {
-    /* position: static; */
     border-radius: 0rem;
     width: 100%;
     animation: none !important;
