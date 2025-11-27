@@ -9,7 +9,7 @@ import Gallery from "@views/Gallery/Gallery";
 import Profile from "@views/Profile/Profile";
 import Setting from "@views/Setting/Setting";
 import { Navigate } from "react-router-dom";
-import ParallaxHome from "@/views/Home/ParallaxHome";
+// import ParallaxHome from "@/views/Home/ParallaxHome";
 const MainRoutes = {
   path: '/',
   element: <BaseLayout />,

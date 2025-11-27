@@ -2,6 +2,8 @@ import React, { useState, useRef } from "react";
 import type { ChangeEvent } from "react";
 import { Camera, MapPin, Upload, X } from "lucide-react";
 // import { getTokenFromCookie } from "@/utils/cookieUtils";
+import styles from "./InscriptionUploader0.3.module.css";
+import { TextField } from "@mui/material";
 
 // Types
 interface GeoInfo {
@@ -52,7 +54,7 @@ interface PostSchema {
 // Utility functions
 const startCameraStream = async (): Promise<MediaStream> => {
   return navigator.mediaDevices.getUserMedia({
-    video: { 
+    video: {
       facingMode: "environment",
       width: { ideal: 1920 },
       height: { ideal: 1080 }
@@ -92,10 +94,10 @@ const extractEXIFData = (file: File): Promise<GeoInfo | null> => {
     reader.onload = (e) => {
       const arrayBuffer = e.target?.result as ArrayBuffer;
       const dataView = new DataView(arrayBuffer);
-      
+
       let offset = 2;
       const maxOffset = Math.min(65535, dataView.byteLength);
-      
+
       while (offset < maxOffset) {
         const marker = dataView.getUint16(offset);
         if (marker === 0xFFE1) {
@@ -121,17 +123,17 @@ const parseEXIFForGPS = (dataView: DataView): GeoInfo | null => {
       dataView.getUint8(2),
       dataView.getUint8(3)
     );
-    
+
     if (exifHeader !== "Exif") return null;
-    
+
     let offset = 6;
     const byteOrder = dataView.getUint16(offset);
     const isLittleEndian = byteOrder === 0x4949;
-    
-    const ifd0Offset = isLittleEndian 
+
+    const ifd0Offset = isLittleEndian
       ? dataView.getUint32(offset + 4, true)
       : dataView.getUint32(offset + 4, false);
-    
+
     return findGPSIFD(dataView, offset + ifd0Offset, isLittleEndian);
   } catch (error) {
     return null;
@@ -140,22 +142,22 @@ const parseEXIFForGPS = (dataView: DataView): GeoInfo | null => {
 
 const findGPSIFD = (dataView: DataView, ifdOffset: number, isLittleEndian: boolean): GeoInfo | null => {
   try {
-    const numEntries = isLittleEndian 
+    const numEntries = isLittleEndian
       ? dataView.getUint16(ifdOffset, true)
       : dataView.getUint16(ifdOffset, false);
-    
+
     let currentOffset = ifdOffset + 2;
-    
+
     for (let i = 0; i < numEntries; i++) {
-      const tag = isLittleEndian 
+      const tag = isLittleEndian
         ? dataView.getUint16(currentOffset, true)
         : dataView.getUint16(currentOffset, false);
-      
+
       if (tag === 0x8825) {
-        const gpsOffset = isLittleEndian 
+        const gpsOffset = isLittleEndian
           ? dataView.getUint32(currentOffset + 8, true)
           : dataView.getUint32(currentOffset + 8, false);
-        
+
         return parseGPSData(dataView, ifdOffset - 4 + gpsOffset, isLittleEndian);
       }
       currentOffset += 12;
@@ -168,24 +170,24 @@ const findGPSIFD = (dataView: DataView, ifdOffset: number, isLittleEndian: boole
 
 const parseGPSData = (dataView: DataView, gpsOffset: number, isLittleEndian: boolean): GeoInfo | null => {
   try {
-    const gpsEntries = isLittleEndian 
+    const gpsEntries = isLittleEndian
       ? dataView.getUint16(gpsOffset, true)
       : dataView.getUint16(gpsOffset, false);
-    
+
     let latRef = null, lonRef = null;
     let currentOffset = gpsOffset + 2;
-    
+
     for (let i = 0; i < gpsEntries; i++) {
-      const tag = isLittleEndian 
+      const tag = isLittleEndian
         ? dataView.getUint16(currentOffset, true)
         : dataView.getUint16(currentOffset, false);
-      
+
       if (tag === 1) latRef = String.fromCharCode(dataView.getUint8(currentOffset + 8));
       if (tag === 3) lonRef = String.fromCharCode(dataView.getUint8(currentOffset + 8));
-      
+
       currentOffset += 12;
     }
-    
+
     if (latRef && lonRef) {
       return { hasGPS: true, latRef, lonRef };
     }
@@ -206,13 +208,13 @@ const EnhancedInscriptionUploader: React.FC = () => {
   const [stream, setStream] = useState<MediaStream | null>(null);
   const [isCheckingStone, setIsCheckingStone] = useState(false);
   const [stoneCheckResult, setStoneCheckResult] = useState<string | null>(null);
-  
+
   // Form data
   const [formData, setFormData] = useState<PostSchema>({
     description: {},
     topic: "",
     script: [],
-    type: "Stone"
+    type: ""
   });
 
   function getCookie(name: string): string | null {
@@ -238,7 +240,7 @@ const EnhancedInscriptionUploader: React.FC = () => {
       setIsCapturing(true);
       const mediaStream = await startCameraStream();
       setStream(mediaStream);
-      
+
       if (videoRef.current) {
         videoRef.current.srcObject = mediaStream;
         videoRef.current.play();
@@ -296,13 +298,13 @@ const EnhancedInscriptionUploader: React.FC = () => {
     const canvas = canvasRef.current;
     const video = videoRef.current;
     const ctx = canvas.getContext('2d');
-    
+
     if (!ctx) return;
 
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
     ctx.drawImage(video, 0, 0);
-    
+
     canvas.toBlob(async (blob) => {
       if (!blob) return;
 
@@ -481,11 +483,11 @@ const EnhancedInscriptionUploader: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen  text-white p-4">
-      <div className="max-w-md mx-auto">
+    <div className="min-h-screen text-white p-4">
+      <div className="mx-auto">
         {/* Header */}
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-center mb-2">Add Inscription</h1>
+          <h1 className="text-2xl font-bold text-secondary-dark text-center mb-2">Add Inscription</h1>
         </div>
 
         {/* Error Message */}
@@ -497,11 +499,10 @@ const EnhancedInscriptionUploader: React.FC = () => {
 
         {/* GPS Status */}
         {hasGeoData !== null && (
-          <div className={`mb-4 p-3 rounded-lg text-sm ${
-            hasGeoData 
-              ? 'bg-green-900/50 border border-green-700 text-green-300' 
-              : 'bg-yellow-900/50 border border-yellow-700 text-yellow-300'
-          }`}>
+          <div className={`mb-4 p-3 rounded-lg text-sm ${hasGeoData
+            ? 'bg-green-900/50 border border-green-700 text-green-300'
+            : 'bg-yellow-900/50 border border-yellow-700 text-yellow-300'
+            }`}>
             {hasGeoData ? (
               <div>
                 ✅ GPS data found!
@@ -518,202 +519,203 @@ const EnhancedInscriptionUploader: React.FC = () => {
           </div>
         )}
 
-        {/* Photo Section */}
-        <div className="mb-6">
-          {isCapturing ? (
-            <div className="space-y-4">
-              <video
-                ref={videoRef}
-                className="w-full h-64 object-cover rounded-lg"
-                autoPlay
-                muted
-              />
-              <canvas ref={canvasRef} className="hidden" />
-              <div className="flex gap-3 justify-center">
-                <button
-                  onClick={capturePhoto}
-                  className="px-6 py-3 bg-orange-600 hover:bg-orange-700 text-white rounded-lg font-medium transition flex items-center gap-2"
-                >
-                  <Camera size={20} />
-                  Capture
-                </button>
-                <button
-                  onClick={stopCamera}
-                  className="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white rounded-lg font-medium transition flex items-center gap-2"
-                >
-                  <X size={20} />
-                  Cancel
-                </button>
+        <div className={styles["add-inscription-container"]}>        {/* Photo Section */}
+          <div className={`mb-6 p-5 ${styles["add-inscription-container-div"]}`}>
+            {isCapturing ? (
+              <div className="space-y-4">
+                <video
+                  ref={videoRef}
+                  className="w-full h-64 object-cover rounded-lg"
+                  autoPlay
+                  muted
+                />
+                <canvas ref={canvasRef} className="hidden" />
+                <div className="flex gap-3 justify-center">
+                  <button
+                    onClick={capturePhoto}
+                    className="px-6 py-3 bg-orange-600 hover:bg-orange-700 text-white rounded-lg font-medium transition flex items-center gap-2"
+                  >
+                    <Camera size={20} />
+                    Capture
+                  </button>
+                  <button
+                    onClick={stopCamera}
+                    className="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white rounded-lg font-medium transition flex items-center gap-2"
+                  >
+                    <X size={20} />
+                    Cancel
+                  </button>
+                </div>
               </div>
-            </div>
-          ) : photos.length > 0 ? (
-            <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-2">
-                {photos.map((photo, idx) => (
-                  <img
-                    key={idx}
-                    src={photo}
-                    alt={`Captured inscription ${idx + 1}`}
-                    className="w-full h-32 object-cover rounded-lg"
-                  />
-                ))}
-              </div>
-              <button
-                onClick={resetForm}
-                className="w-full px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg font-medium transition"
-              >
-                Upload More Photos
-              </button>
-            </div>
-          ) : (
-            <div className="space-y-4">
-              <div className="w-full h-64 flex flex-col items-center justify-center border-2 border-dashed border-gray-600 rounded-lg">
-                <Camera size={48} className="text-orange-500 mb-4" />
-                <p className="text-gray-400 text-center text-sm">
-                  Tap to upload a photo of the inscription
-                </p>
-              </div>
-              <div className="flex gap-3">
+            ) : photos.length > 0 ? (
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-2">
+                  {photos.map((photo, idx) => (
+                    <img
+                      key={idx}
+                      src={photo}
+                      alt={`Captured inscription ${idx + 1}`}
+                      className="w-full h-32 object-cover rounded-lg"
+                    />
+                  ))}
+                </div>
                 <button
-                  onClick={startCamera}
-                  className="flex-1 px-4 py-3 bg-gray-700 hover:bg-gray-600 text-white rounded-lg font-medium transition"
+                  onClick={resetForm}
+                  className="w-full px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg font-medium transition"
                 >
-                  Take Photo
-                </button>
-                <button
-                  onClick={() => fileInputRef.current?.click()}
-                  className="flex-1 px-4 py-3 bg-gray-700 hover:bg-gray-600 text-white rounded-lg font-medium transition"
-                >
-                  Upload
+                  Upload More Photos
                 </button>
               </div>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*"
-                multiple
-                onChange={handleFileUpload}
-                className="hidden"
-              />
+            ) : (
+              <div className="space-y-4" >
+                <div className="w-full h-64 flex flex-col items-center justify-center border-2 border-dashed border-gray-600 rounded-lg">
+                  <Camera size={48} className="text-orange-500 mb-4" />
+                  <p className="text-gray-400 text-center text-sm">
+                    Tap to upload a photo of the inscription
+                  </p>
+                </div>
+                <div className="flex gap-3">
+                  <button
+                    onClick={startCamera}
+                    className="flex-1 px-4 py-3 bg-primary transition-all transform hover:scale-105 shadow-lg cursor-pointer text-white rounded-lg font-medium transition"
+                  >
+                    Take Photo
+                  </button>
+                  <button
+                    onClick={() => fileInputRef.current?.click()}
+                    className="flex-1 px-4 py-3 bg-gray-700 hover:bg-gray-600 text-white rounded-lg font-medium transition"
+                  >
+                    Upload
+                  </button>
+                </div>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  onChange={handleFileUpload}
+                  className="hidden"
+                />
+              </div>
+            )}
+          </div>
+
+          {/* Show stone check result */}
+          {isCheckingStone && (
+            <div className="mb-4 p-3 bg-blue-900/50 border border-blue-700 text-blue-300 rounded-lg text-sm">
+              Checking inscription type...
             </div>
           )}
-        </div>
+          {stoneCheckResult && (
+            <div className="mb-4 p-3 bg-yellow-900/50 border border-yellow-700 text-yellow-300 rounded-lg text-sm">
+              {stoneCheckResult}
+            </div>
+          )}
 
-        {/* Show stone check result */}
-        {isCheckingStone && (
-          <div className="mb-4 p-3 bg-blue-900/50 border border-blue-700 text-blue-300 rounded-lg text-sm">
-            Checking inscription type...
+          {/* Form Fields for backend schema */}
+          <div className={`space-y-6 p-5 ${styles["add-inscription-container-div"]}`}>
+            <div>
+              <label className="block text-sm text-secondary-dark font-medium mb-2">Title</label>
+              <input
+                type="text"
+                value={formData.description.title || ""}
+                onChange={e => handleInputChange("description.title", e.target.value)}
+                placeholder="Stone Inscription Title"
+                className="w-full px-4 py-3 border border-gray-600 rounded-lg text-secondary-dark placeholder-gray-400"
+              />
+            </div>
+            <div>
+              <label className="block text-sm text-secondary-dark font-medium mb-2">Subject</label>
+              <input
+                type="text"
+                value={formData.description.subject || ""}
+                onChange={e => handleInputChange("description.subject", e.target.value)}
+                placeholder="Ancient History"
+                className="w-full px-4 py-3 border border-gray-600 rounded-lg  text-secondary-dark placeholder-gray-400"
+              />
+            </div>
+            <div>
+              <label className="block text-sm text-secondary-dark font-medium mb-2">Description</label>
+              <textarea
+                value={formData.description.description || ""}
+                onChange={e => handleInputChange("description.description", e.target.value)}
+                placeholder="This inscription belongs to the 12th century temple walls."
+                className="w-full px-4 py-3 border border-gray-600 rounded-lg text-secondary-dark placeholder-gray-400 resize-none"
+                rows={3}
+              />
+            </div>
+            <div>
+              <label className="block text-sm text-secondary-dark font-medium mb-2">Script Language (comma separated)</label>
+              <input
+                type="text"
+                value={formData.description.scriptLanguage?.join(", ") || ""}
+                onChange={e => handleInputChange("description.scriptLanguage", e.target.value.split(",").map(s => s.trim()).filter(Boolean))}
+                placeholder="Devanagari, Tamil"
+                className="w-full px-4 py-3 border border-gray-600 rounded-lg text-secondary-dark placeholder-gray-400"
+              />
+            </div>
+            <div>
+              <label className="block text-secondary-dark text-sm font-medium mb-2">Language (comma separated)</label>
+              <input
+                type="text"
+                value={formData.description.language?.join(", ") || ""}
+                onChange={e => handleInputChange("description.language", e.target.value.split(",").map(s => s.trim()).filter(Boolean))}
+                placeholder="Sanskrit, Prakrit"
+                className="w-full px-4 py-3 border border-gray-600 rounded-lg text-secondary-dark placeholder-gray-400"
+              />
+            </div>
+            <div>
+              <label className="block text-sm text-secondary-dark font-medium mb-2">Topic</label>
+              <input
+                type="text"
+                value={formData.topic || ""}
+                onChange={e => handleInputChange("topic", e.target.value)}
+                placeholder="Temple Inscriptions"
+                className="w-full px-4 py-3 border border-gray-600 rounded-lg text-secondary-dark placeholder-gray-400"
+              />
+            </div>
+            <div>
+              <label className="block text-sm text-secondary-dark font-medium mb-2">Script (comma separated)</label>
+              <input
+                type="text"
+                value={formData.script?.join(", ") || ""}
+                onChange={e => handleInputChange("script", e.target.value.split(",").map(s => s.trim()).filter(Boolean))}
+                placeholder="Grantha, Brahmi"
+                className="w-full px-4 py-3 border border-gray-600 rounded-lg text-secondary-dark placeholder-gray-400"
+              />
+            </div>
+            <div>
+              <label className="block text-sm text-secondary-dark font-medium mb-2">Type</label>
+              <input
+                type="text"
+                value={formData.type || ""}
+                onChange={e => handleInputChange("type", e.target.value)}
+                placeholder="Stone, Leaf, Bark"
+                className="w-full px-4 py-3 border border-gray-600 rounded-lg text-secondary-dark placeholder-gray-400"
+              />
+            </div>
+            {/* Upload Button */}
+            <div className="mt-8 space-y-4">
+              <button
+                onClick={handleUpload}
+                disabled={!photos.length || isUploading}
+                className="w-full px-6 py-4 bg-orange-600 hover:bg-orange-700 disabled:bg-gray-700 disabled:cursor-not-allowed text-white rounded-lg font-medium transition flex items-center justify-center gap-2"
+              >
+                {isUploading ? (
+                  <>
+                    <div className="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent"></div>
+                    Uploading...
+                  </>
+                ) : (
+                  <>
+                    <Upload size={20} />
+                    Upload Inscription
+                  </>
+                )}
+              </button>
+            </div>
           </div>
-        )}
-        {stoneCheckResult && (
-          <div className="mb-4 p-3 bg-yellow-900/50 border border-yellow-700 text-yellow-300 rounded-lg text-sm">
-            {stoneCheckResult}
-          </div>
-        )}
 
-        {/* Form Fields for backend schema */}
-        <div className="space-y-6">
-          <div>
-            <label className="block text-sm font-medium mb-2">Title</label>
-            <input
-              type="text"
-              value={formData.description.title || ""}
-              onChange={e => handleInputChange("description.title", e.target.value)}
-              placeholder="Stone Inscription Title"
-              className="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg text-white placeholder-gray-400"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium mb-2">Subject</label>
-            <input
-              type="text"
-              value={formData.description.subject || ""}
-              onChange={e => handleInputChange("description.subject", e.target.value)}
-              placeholder="Ancient History"
-              className="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg text-white placeholder-gray-400"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium mb-2">Description</label>
-            <textarea
-              value={formData.description.description || ""}
-              onChange={e => handleInputChange("description.description", e.target.value)}
-              placeholder="This inscription belongs to the 12th century temple walls."
-              className="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg text-white placeholder-gray-400 resize-none"
-              rows={3}
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium mb-2">Script Language (comma separated)</label>
-            <input
-              type="text"
-              value={formData.description.scriptLanguage?.join(", ") || ""}
-              onChange={e => handleInputChange("description.scriptLanguage", e.target.value.split(",").map(s => s.trim()).filter(Boolean))}
-              placeholder="Devanagari, Tamil"
-              className="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg text-white placeholder-gray-400"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium mb-2">Language (comma separated)</label>
-            <input
-              type="text"
-              value={formData.description.language?.join(", ") || ""}
-              onChange={e => handleInputChange("description.language", e.target.value.split(",").map(s => s.trim()).filter(Boolean))}
-              placeholder="Sanskrit, Prakrit"
-              className="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg text-white placeholder-gray-400"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium mb-2">Topic</label>
-            <input
-              type="text"
-              value={formData.topic || ""}
-              onChange={e => handleInputChange("topic", e.target.value)}
-              placeholder="Temple Inscriptions"
-              className="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg text-white placeholder-gray-400"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium mb-2">Script (comma separated)</label>
-            <input
-              type="text"
-              value={formData.script?.join(", ") || ""}
-              onChange={e => handleInputChange("script", e.target.value.split(",").map(s => s.trim()).filter(Boolean))}
-              placeholder="Grantha, Brahmi"
-              className="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg text-white placeholder-gray-400"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium mb-2">Type</label>
-            <input
-              type="text"
-              value={formData.type || ""}
-              onChange={e => handleInputChange("type", e.target.value)}
-              placeholder="Stone"
-              className="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg text-white placeholder-gray-400"
-            />
-          </div>
-        </div>
-
-        {/* Upload Button */}
-        <div className="mt-8 space-y-4">
-          <button
-            onClick={handleUpload}
-            disabled={!photos.length || isUploading}
-            className="w-full px-6 py-4 bg-orange-600 hover:bg-orange-700 disabled:bg-gray-700 disabled:cursor-not-allowed text-white rounded-lg font-medium transition flex items-center justify-center gap-2"
-          >
-            {isUploading ? (
-              <>
-                <div className="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent"></div>
-                Uploading...
-              </>
-            ) : (
-              <>
-                <Upload size={20} />
-                Upload Inscription
-              </>
-            )}
-          </button>
         </div>
       </div>
     </div>

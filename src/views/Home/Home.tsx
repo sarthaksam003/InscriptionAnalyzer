@@ -12,7 +12,8 @@ import CallToAction1 from "./CallToAction1";
 // import Footer from "./Footer";
 import FadeInWrapper from "../../components/FadeInWrapper";
 import "../../styles/fadeIn.css";
-
+import Statistics1 from "./Statistics1";
+import styles from "./Home.module.css";
 
 const HomePage: React.FC = () => {
   return (
@@ -20,11 +21,17 @@ const HomePage: React.FC = () => {
       {/* Hero Section */}
       <FadeInWrapper>
         <HeroSection1 />
+        {/* <HeroSection /> */}
       </FadeInWrapper>
 
       {/* Statistics */}
       <FadeInWrapper>
-        <Statistics />
+        <div className={styles["stats-mob"]} >
+          <Statistics />
+        </div>
+        <div className={styles["stats-pc"]} >
+          <Statistics1 />
+        </div>
       </FadeInWrapper>
 
       {/* Featured Inscriptions Carousel */}

@@ -68,7 +68,7 @@ const Nav: React.FC<NavProps> = ({ scrollToSection }) => {
     return (
         <>
             <div className="navbar-gradient">
-                <div className="mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between py-6">
+                <div className="mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between py-6 navbar-logos">
                     <NavLink to="/home" className="flex items-center space-x-3">
                         <img src={logo} alt="company Logo" className="h-11" />
                         <div>
@@ -78,16 +78,26 @@ const Nav: React.FC<NavProps> = ({ scrollToSection }) => {
                     </NavLink>
                     <img src={meityLogo} alt="company Logo" className="h-18" />
                 </div>
+                <div className="mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between py-6 navbar-logos-mob">
+                    <NavLink to="/home" className="flex items-center space-x-3">
+                        <img src={logo} alt="company Logo" className="h-9" />
+                        <div>
+                            <p className="font-bold text-primary-text">Inscriptions Platform</p>
+                            <p className="text-sm text-primary-text">C-DAC Bangalore</p>
+                        </div>
+                    </NavLink>
+                    <img src={meityLogo} alt="company Logo" className="h-11" />
+                </div>
                 <hr className="border-t border-white opacity-60" />
                 <div className="navbar-gradient" style={{ width: "100%", display: "flex", justifyContent: "center" }}>
-                    <nav className={`top-0 z-50 text-secondary-text navbar-shadow ${scrollPosition > 64 ? "navscrollbehavior" : "w-100C"}`} style={{ backgroundColor: "transparent" }} >
+                    <nav className={`top-0 z-50 text-secondary-text navbar-shadow ${scrollPosition > 200 ? "navscrollbehavior" : "w-100C"}`} style={{ backgroundColor: "transparent" }} >
                         <div className=" mx-auto px-4 sm:px-6 lg:px-8">
                             <div className="flex items-center justify-between h-16">
-                                <NavLink to="/home" className="flex items-center space-x-3 nav-focus-styling">
+                                <div className="flex items-center space-x-3 nav-focus-styling">
                                     {authenticated ? "" : (
                                         <div className="pt-2 navbar-list" style={{ userSelect: "none" }}>
                                             <ul className="space-y-2 flex-row text-white footer-links" style={{ display: "flex", flexDirection: "row", gap: "1rem" }}>
-                                                <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(165) }}><a className="footer-link-item-anchor transition-colors">Home</a></li>
+                                                <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(0) }}><a className="footer-link-item-anchor transition-colors">Home</a></li>
                                                 <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(900) }}><a className="footer-link-item-anchor transition-colors">Featured Discoveries</a></li>
                                                 <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(1540) }}><a className="footer-link-item-anchor transition-colors">How it works</a></li>
                                                 <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(2140) }}><a className="footer-link-item-anchor transition-colors">Recent Discoveries</a></li>
@@ -96,10 +106,10 @@ const Nav: React.FC<NavProps> = ({ scrollToSection }) => {
                                             </ul>
                                         </div>
                                     )}
-                                    {mobileNavbarOpen ? <X onClick={openMobileNavbarHandler}/> :
+                                    {mobileNavbarOpen ? <X onClick={openMobileNavbarHandler} /> :
                                         <Menu className="hamburger-icon" onClick={openMobileNavbarHandler} />
                                     }
-                                </NavLink>
+                                </div>
                                 <div className="hidden md:flex space-x-6">
                                     {linksToShow.map(({ path, label, end }) => (
                                         <NavLink
