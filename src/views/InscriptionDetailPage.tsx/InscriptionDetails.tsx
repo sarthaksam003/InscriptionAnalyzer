@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import InscriptionDetailsPage from './InscriptionDetailPage';
+import InscriptionDetailsPage1 from './InscriptionDetailPage1';
 
 const InscriptionDetails: React.FC = () => {
   const [postId, setPostId] = useState<string>("");
@@ -12,7 +13,8 @@ const InscriptionDetails: React.FC = () => {
   
   return (
     <>
-    <InscriptionDetailsPage />
+    <InscriptionDetailsPage1 />
+    {/* <InscriptionDetailsPage /> */}
     </>    
   );
 };

@@ -207,7 +207,7 @@ const handleRating = async (newRating: number) => {
   if (loading) {
     return (
       <div className="min-h-screen bg-secondary-background flex items-center justify-center">
-        <div className="text-white text-lg">Loading inscription details...</div>
+        <div className="text-[#000000] text-lg">Loading inscription details...</div>
       </div>
     );
   }
@@ -215,7 +215,7 @@ const handleRating = async (newRating: number) => {
   if (!post) {
     return (
       <div className="min-h-screen bg-secondary-background flex items-center justify-center">
-        <div className="text-white text-lg">Inscription not found</div>
+        <div className="text-[#000000] text-lg">Inscription not found</div>
       </div>
     );
   }

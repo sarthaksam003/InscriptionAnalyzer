@@ -62,7 +62,7 @@
         no-repeat,
         no-repeat;
 
-    background-blend-mode: color;
+    background-blend-mode: lighten;
 
     background-position: fixed;
 }

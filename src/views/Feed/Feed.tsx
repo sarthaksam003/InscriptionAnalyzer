@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Search } from 'lucide-react';
 import FilterBar from './FilterBar';
 import DiscoveryCard from './DiscoveryCard';
+import dummyPosts from "@/Db/feeds";
 // import { getTokenFromCookie } from '@/utils/cookieUtils';
 
 export interface Post {
@@ -97,8 +98,8 @@ const Feed = () => {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-6">
-          <h1 className="text-2xl sm:text-3xl font-bold text-white mb-2">Discover Archaeological Sites</h1>
-          <p className="text-gray-400">Explore ancient inscriptions and historical sites</p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-secondary-dark mb-2">Discover Archaeological Sites</h1>
+          <p className="text-secondary-dark">Explore ancient inscriptions and historical sites</p>
         </div>
 
         {/* Filter Bar */}
@@ -119,18 +120,33 @@ const Feed = () => {
         {/* Posts Grid/List */}
         <div className={
           layout === 'grid' 
-            ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 "
             : "space-y-4"
         }>
-          {posts.map((post) => (
+          {/* {dummyPosts.map((post) => ( */}
             <DiscoveryCard 
-              key={post._id} 
-              post={post} 
+              // key={dummyPosts[0]._id} 
+              post={dummyPosts.data[0]} 
               layout={layout}
             />
-          ))
+            <DiscoveryCard 
+              // key={dummyPosts[0]._id} 
+              post={dummyPosts.data[1]} 
+              layout={layout}
+            />
+            <DiscoveryCard 
+              // key={dummyPosts[0]._id} 
+              post={dummyPosts.data[2]} 
+              layout={layout}
+            />
+            <DiscoveryCard 
+              // key={dummyPosts[0]._id} 
+              post={dummyPosts.data[3]} 
+              layout={layout}
+            />
+          {/* )) */}
           
-          }
+          {/* } */}
         </div>
 
         {/* Empty State */}
