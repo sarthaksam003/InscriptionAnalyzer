@@ -15,6 +15,7 @@ import placeholderImage4 from '@/assets/parallaxImages/banner4.png';
 import ImageCarousel1 from './ImageCarousel1';
 import { Snackbar, Alert, Slide } from "@mui/material";
 import RatingModal1 from './RatingModal1';
+import cdacRoundLogo from '@/assets/cdacroundlogo.png';
 
 
 export interface Comment {
@@ -353,7 +354,8 @@ const InscriptionDetailsPage: React.FC = () => {
         return (
             <div className="min-h-screen bg-secondary-background flex items-center justify-center">
                 <div className='flex flex-col items-center'>
-                    <FaSpinner className="animate-spin text-4xl text-[#66B0FF]" />
+                    {/* <FaSpinner className="animate-spin text-4xl text-[#66B0FF]" /> */}
+                    <img src={cdacRoundLogo} className="mr-3 mb-4 size-20 cdacSpinner" />
                     <div className="text-[#000000] text-lg">Loading inscription details...</div>
                 </div>
             </div>
