@@ -8,7 +8,6 @@ import img1 from "@assets/AncientSanskritStoneInsc.webp"
 import img2 from "@assets/tamilCopperPlate.avif"
 import img3 from "@assets/mediaPersianInscription.webp"
 import { NavLink } from "react-router-dom";
-import cdacRoundLogo from "@assets/cdacroundlogo.png";
 import RecentActivity from "./RecentActivity";
 import { Upload } from "lucide-react"
 import FeaturedInscriptionsCarousel from "./FeaturedInscriptionsCarousel.tsx";
@@ -108,7 +107,6 @@ const ParallaxHome = () => {
                     <div style={insideStyles}>
                         <div className="w-full h-full" style={{ minHeight: "inherit", display: "flex", justifyContent: "center", alignItems: "center" }}>
                             <div className="text-center mb-12">
-                                <img src={cdacRoundLogo} alt="logo" loading="lazy" height={100} width={100} className="mx-auto mb-4" />
                                 <h2 className="text-5xl md:text-6xl font-bold mb-6 text-primary-text">
                                     Decode Ancient Wisdom Together
                                 </h2>

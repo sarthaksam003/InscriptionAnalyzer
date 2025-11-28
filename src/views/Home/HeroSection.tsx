@@ -1,6 +1,5 @@
 import { Upload } from "lucide-react"
 import { NavLink } from "react-router-dom";
-import cdacRoundLogo from "@assets/cdacroundlogo.png";
 
 
 const HeroSection = () => {
@@ -8,8 +7,7 @@ const HeroSection = () => {
         <section className="relative overflow-hidden" style={{ borderRadius: "30px", minHeight: "500px", background: `linear-gradient(to right, rgba(0, 0, 0, 0.9) 0%,rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.9) 100%), url(})` }}>
             <div className="w-full h-full" style={{ minHeight: "inherit", display: "flex", justifyContent: "center", alignItems: "center" }}>
                 <div className="text-center mb-12">
-                    <img src={cdacRoundLogo} alt="logo" loading="lazy" height={100} width={100} className="mx-auto mb-4" />
-                    <h2 className="text-5xl md:text-6xl font-bold mb-6 text-primary-text">
+]                    <h2 className="text-5xl md:text-6xl font-bold mb-6 text-primary-text">
                         Decode Ancient Wisdom Together
                     </h2>
                     <p className="text-xl text-primary-text/60 max-w-3xl mx-auto mb-8">

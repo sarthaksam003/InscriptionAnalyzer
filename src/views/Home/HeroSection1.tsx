@@ -1,6 +1,5 @@
 import { Upload } from "lucide-react"
 import { NavLink } from "react-router-dom";
-// import cdacRoundLogo from "@assets/cdacroundlogo.png";
 import { Parallax } from 'react-parallax';
 // import parallaxBg from "@assets/parallaxImages/banner111.jpg";
 const HeroSection = () => {
@@ -11,7 +10,6 @@ const HeroSection = () => {
             <section className="relative overflow-hidden" style={{ minHeight: "500px" }}>
                 <div className="w-full h-full" style={{ minHeight: "inherit", display: "flex", justifyContent: "center", alignItems: "center"}}>
                     <div className="text-center mb-12">
-                        {/* <img src={cdacRoundLogo} alt="logo" loading="lazy" height={100} width={100} className="mx-auto mb-4" /> */}
                         <h2 className="text-5xl md:text-6xl font-bold mb-6 text-[#000000]">
                         {/* <h2 className="text-5xl md:text-6xl font-bold mb-6 text-[#ffffff]"> */}
                             Decode Ancient Wisdom Together
