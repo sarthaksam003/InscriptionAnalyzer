@@ -15,7 +15,7 @@ import placeholderImage4 from '@/assets/parallaxImages/banner4.png';
 import ImageCarousel1 from './ImageCarousel1';
 import { Snackbar, Alert, Slide } from "@mui/material";
 import RatingModal1 from './RatingModal1';
-import cdacRoundLogo from '@/assets/cdacRoundLogo.png';
+import cdacRoundLogo from '@/assets/cdacroundlogo.png';
 
 
 export interface Comment {
