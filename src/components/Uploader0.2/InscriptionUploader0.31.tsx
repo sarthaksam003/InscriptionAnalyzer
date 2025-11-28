@@ -810,14 +810,6 @@ const EnhancedInscriptionUploader: React.FC = () => {
             <div className="space-y-4">
             </div>
             <Box sx={{ flexGrow: 1 }}>
-              {/* <label className="block text-sm text-secondary-dark font-medium mb-2">Description</label>
-              <textarea
-                value={formData.description.description || ""}
-                onChange={e => handleInputChange("description.description", e.target.value)}
-                placeholder="This inscription belongs to the 12th century temple walls."
-                className="w-full px-4 py-3 border border-gray-600 rounded-lg text-secondary-dark placeholder-gray-400 resize-none"
-                rows={1}
-              /> */}
               <TextField
                 id="outlined-description-error-helper-text"
                 label="Description"

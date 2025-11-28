@@ -1,14 +1,21 @@
 import React, { useState, useEffect } from 'react';
-import { ThumbsUp, MapPin, Calendar, Languages, BookOpen, Share2, Heart, Plus } from 'lucide-react';
+import { ThumbsUp, MapPin, Calendar, Languages, BookOpen, Share2, Heart, Plus, MessageSquareWarning } from 'lucide-react';
 import StarRating from './StarRating';
 import CommentCard from './CommentCard';
 import RatingModal from './RatingModal';
 import { useParams } from 'react-router-dom';
 import Model from './Model';
+import Modal from './Modal';
 import ImageCarousel from './ImageCarousel';
 import { FaSpinner } from 'react-icons/fa';
-
-
+import placeholderImage1 from '@/assets/parallaxImages/banner.png';
+import placeholderImage2 from '@/assets/parallaxImages/banner2.jpg';
+import placeholderImage3 from '@/assets/parallaxImages/banner3.jpg';
+import placeholderImage4 from '@/assets/parallaxImages/banner4.png';
+import ImageCarousel1 from './ImageCarousel1';
+import { Snackbar, Alert, Slide } from "@mui/material";
+import RatingModal1 from './RatingModal1';
+import cdacRoundLogo from '@/assets/cdacRoundLogo.png';
 
 
 export interface Comment {
@@ -74,6 +81,9 @@ const InscriptionDetailsPage: React.FC = () => {
     const [userRating, setUserRating] = useState(0);
     const [isBookmarked, setIsBookmarked] = useState(false);
     const [display, setDisplay] = useState(false);
+    const [snackbarOpen, setSnackbarOpen] = useState(false);
+    const [snackbarMessage, setSnackbarMessage] = useState("");
+    const [snackbarSeverity, setSnackbarSeverity] = useState<"success" | "error">("success");
 
     const handleOpen = () => setDisplay(true);
     const handleClose = () => setDisplay(false);
@@ -159,6 +169,7 @@ const InscriptionDetailsPage: React.FC = () => {
                 setComments(fetchedComments);
             } catch (error) {
                 console.error('Failed to fetch comments:', error);
+                setComments(dummyComments);
             } finally {
                 setLoading(false);
             }
@@ -205,148 +216,373 @@ const InscriptionDetailsPage: React.FC = () => {
     };
 
 
+    // Add fallback dummy data for styling purposes
+    const dummyPost: Post = {
+        _id: "dummy-id",
+        user_id: "dummy-user",
+        user_name: "John Doe",
+        createdAt: new Date(),
+        images: {
+            thumbnailImage: [placeholderImage1],
+            image: [placeholderImage1],
+        },
+        description: {
+            title: "Dummy Inscription Title",
+            description: "This is a dummy description for styling purposes.",
+            scriptLanguage: ["Dummy Script"],
+            language: ["Dummy Language"],
+            englishTranslation: "This is a dummy translation.",
+            upvote: 0,
+            geolocation: {
+                lon: 0,
+                lat: 0,
+                state: "Dummy State",
+                city: "Dummy City",
+                region: "Dummy Region",
+            },
+            createdAt: new Date(),
+            updatedAt: new Date(),
+        },
+        userrating: [],
+        topic: "Dummy Topic",
+        script: ["Dummy Script"],
+        type: "Dummy Type",
+        rating: 0,
+    };
+
+    // Add fallback dummy comments for styling purposes
+    const dummyComments: Comment[] = [
+        {
+            _id: "dummy-comment-1",
+            postId: "dummy-id",
+            userId: "dummy-user-1",
+            username: "Jane Doe",
+            userImageUrl: placeholderImage1,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+            description: "This is a dummy comment for styling purposes.",
+            upvote: 5,
+            userVote: [],
+        },
+        {
+            _id: "dummy-comment-2",
+            postId: "dummy-id",
+            userId: "dummy-user-2",
+            username: "John Smith",
+            userImageUrl: placeholderImage2,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+            description: "Another dummy comment to test the layout.",
+            upvote: 3,
+            userVote: [],
+        },
+        {
+            _id: "dummy-comment-3",
+            postId: "dummy-id",
+            userId: "dummy-user-3",
+            username: "Alice Johnson",
+            userImageUrl: placeholderImage3,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+            description: "Yet another dummy comment for testing.",
+            upvote: 2,
+            userVote: [],
+        }
+        , {
+            _id: "dummy-comment-4",
+            postId: "dummy-id",
+            userId: "dummy-user-4",
+            username: "Bob Brown",
+            userImageUrl: placeholderImage4,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+            description: "Yet another dummy comment for testing.",
+            upvote: 1,
+            userVote: [],
+        }, {
+            _id: "dummy-comment-5",
+            postId: "dummy-id",
+            userId: "dummy-user-5",
+            username: "Charlie Davis",
+            userImageUrl: placeholderImage4,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+            description: "Yet another dummy comment for testing.",
+            upvote: 0,
+            userVote: [],
+        },
+        , {
+            _id: "dummy-comment-6",
+            postId: "dummy-id",
+            userId: "dummy-user-6",
+            username: "Eve White",
+            userImageUrl: placeholderImage4,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+            description: "Yet another dummy comment for testing.",
+            upvote: 0,
+            userVote: [],
+        }
+        , {
+            _id: "dummy-comment-7",
+            postId: "dummy-id",
+            userId: "dummy-user-7",
+            username: "Frank Green",
+            userImageUrl: placeholderImage4,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+            description: "Yet another dummy comment for testing.",
+            upvote: 0,
+            userVote: [],
+        }
+        , {
+            _id: "dummy-comment-8",
+            postId: "dummy-id",
+            userId: "dummy-user-8",
+            username: "Grace Hopper",
+            userImageUrl: placeholderImage4,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+            description: "Yet another dummy comment for testing.",
+            upvote: 0,
+            userVote: [],
+        }
+    ];
+
+    // Ensure dummy data is rendered when loading is false
     if (loading) {
         return (
             <div className="min-h-screen bg-secondary-background flex items-center justify-center">
                 <div className='flex flex-col items-center'>
-                    <FaSpinner className="animate-spin text-4xl text-[#66B0FF]" />
+                    {/* <FaSpinner className="animate-spin text-4xl text-[#66B0FF]" /> */}
+                    <img src={cdacRoundLogo} className="mr-3 mb-4 size-20 cdacSpinner" />
                     <div className="text-[#000000] text-lg">Loading inscription details...</div>
                 </div>
             </div>
         );
     }
 
-    if (post) {
-        return (
-            <div className="min-h-screen bg-secondary-background flex items-center justify-center">
-                <div className="text-[#000000] text-lg">Inscription not found</div>
-            </div>
-        );
-    }
+    // Render dummy data if post and comments are unavailable
+    const postToRender = post || dummyPost;
+    const commentsToRender = comments.length > 0 ? comments : dummyComments;
+
+    // Log commentsToRender to verify its contents
+    console.log('commentsToRender:', commentsToRender);
+
+    const handleSnackbarClose = () => {
+        setSnackbarOpen(false);
+    };
+
+    const handlePostSuccess = (message: string) => {
+        setSnackbarMessage(message);
+        setSnackbarSeverity("success");
+        setSnackbarOpen(true);
+    };
+
+    const handlePostError = (message: string) => {
+        setSnackbarMessage(message);
+        setSnackbarSeverity("error");
+        setSnackbarOpen(true);
+    };
+
+    // Add snackbar callbacks to handle rating submission success and failure
+    const handleRatingSuccess = (message: string) => {
+        setSnackbarMessage(message);
+        setSnackbarSeverity("success");
+        setSnackbarOpen(true);
+    };
+
+    const handleRatingError = (message: string) => {
+        setSnackbarMessage(message);
+        setSnackbarSeverity("error");
+        setSnackbarOpen(true);
+    };
 
     return (
         <div className="min-h-screen bg-primary-background">
-            <Model postId={postId as string} display={display} onClose={handleClose} />
-            <div className="max-w-4xl mx-auto p-4">
+            <Modal
+                postId={postId as string}
+                display={display}
+                onClose={handleClose}
+                onPostSuccess={handlePostSuccess}
+                onPostError={handlePostError}
+            />
+
+            {/* Snackbar */}
+            <Snackbar
+                open={snackbarOpen}
+                autoHideDuration={3000}
+                onClose={handleSnackbarClose}
+                anchorOrigin={{ vertical: "top", horizontal: "center" }}
+                TransitionComponent={Slide}
+            >
+                <Alert onClose={handleSnackbarClose} severity={snackbarSeverity} sx={{ width: "100%" }}>
+                    {snackbarMessage}
+                </Alert>
+            </Snackbar>
+
+            <div className="max-w-7xl mx-auto p-1 flex justify-between gap-30 sm:p-4 flex-col md:flex-row sm:justify-center sm:gap-10">
+                {/* 
                 <ImageCarousel
-                    images={Array.isArray(post.images.image) ? post.images.image : []}
-                />
+                    images={[placeholderImage1, placeholderImage2, placeholderImage3, placeholderImage4]}
+                /> */}
+                <div className="w-full md:w-3/5 lg:w-3/5 ">
 
-                {/* Title and Location */}
-                <div className="mb-6">
-                    <h2 className="text-white text-2xl md:text-3xl font-bold mb-2">
-                        {post.description.title || 'Untitled Inscription'}
-                    </h2>
-                    <div className="flex items-center gap-2 text-gray-300 mb-4">
-                        <MapPin className="w-5 h-5" />
-                        <span>{post.description.geolocation && post.description.geolocation.city}, {post.description.geolocation && post.description.geolocation.state || ''}</span>
-                    </div>
-                </div>
+                    <ImageCarousel1
+                        images={[placeholderImage1, placeholderImage2, placeholderImage3, placeholderImage4]}
+                    />
+                    <div className='card-styling py-4 px-5'>
 
-                {/* Rating and Actions */}
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
-                    <div className="flex items-center gap-4">
-                        {post.rating && <StarRating rating={post.rating} />}
-                        <span className="text-gray-300">({post.userrating?.length})</span>
-                    </div>
-                    <div className="flex gap-3">
-                        <button
-                            onClick={() => setShowRatingModal(true)}
-                            className="px-6 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors font-medium"
-                        >
-                            Rate
-                        </button>
-                        <button
-                            onClick={() => setIsBookmarked(!isBookmarked)}
-                            className={`px-4 py-2 rounded-lg transition-colors ${isBookmarked ? 'bg-red-500 text-white' : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
-                                }`}
-                        >
-                            <Heart className={`w-5 h-5 ${isBookmarked ? 'fill-current' : ''}`} />
-                        </button>
-                        <button className="px-4 py-2 bg-gray-700 text-gray-300 rounded-lg hover:bg-gray-600 transition-colors">
-                            <Share2 className="w-5 h-5" />
-                        </button>
-                    </div>
-                </div>
+                        <div className='flex justify-between items-start  '>
 
-                {/* Description Section */}
-                <div className="mb-8">
-                    <h3 className="text-white text-xl font-bold mb-4">User Descriptions</h3>
-
-                    {/* Main Description */}
-                    <div className="bg-secondary-background rounded-lg p-6 mb-6">
-                        <div className="flex items-start justify-between mb-3">
-                            <div className="flex-1">
-                                <h4 className="text-yellow-400 font-semibold text-lg mb-2">{post.user_name}</h4>
-                                <p className="text-gray-300 text-base leading-relaxed mb-4">
-                                    {post.description.description || 'No description provided.'}
-                                </p>
-
-                                {/* Metadata */}
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                                    <div className="flex items-center gap-2 text-gray-400">
-                                        <Languages className="w-4 h-4" />
-                                        <span>Script: {post.description.scriptLanguage && post.description.scriptLanguage}</span>
-                                    </div>
-                                    <div className="flex items-center gap-2 text-gray-400">
-                                        <BookOpen className="w-4 h-4" />
-                                        <span>Language: {post.description.language && post.description.language.join(', ')}</span>
-                                    </div>
-                                    <div className="flex items-center gap-2 text-gray-400">
-                                        <Calendar className="w-4 h-4" />
-                                        <span>Type: {post.type && post.type}</span>
-                                    </div>
-                                    <div className="flex items-center gap-2 text-gray-400">
-                                        <span>Topic: {post.topic && post.type}</span>
-                                    </div>
+                            <div className="">
+                                <span className="text-[#000] text-2xl md:text-3xl font-bold">
+                                    {postToRender.description.title || 'Untitled Inscription'}
+                                </span>
+                                <div className="flex items-center gap-2 text-[#000000] ">
+                                    <MapPin className="w-5 h-5 text-[#000000]" />
+                                    <span>{postToRender.description.geolocation && postToRender.description.geolocation.city}, {postToRender.description.geolocation && postToRender.description.geolocation.state || ''}</span>
                                 </div>
-
-                                {/* Translation */}
-                                {/* {post.description.englishTranslation && ( */}
-                                <div className="mt-4 p-3 bg-gray-700 rounded-lg">
-                                    <h5 className="text-orange-400 font-medium mb-2">English Translation:</h5>
-                                    <p className="text-gray-300 italic">"{post.description.englishTranslation || "this is a transation"}"</p>
-                                </div>
-                                {/* )} */}
                             </div>
-                            <div className="ml-4 flex items-center gap-1 text-blue-400">
-                                <ThumbsUp className="w-4 h-4 fill-current" />
-                                <span className="font-medium">{post.description.upvote || 0}</span>
+
+                            {/* Rating and Actions */}
+                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                                <div className="flex items-center gap-4">
+                                    {postToRender.rating && <StarRating rating={postToRender.rating} />}
+                                </div>
+                                <div className="flex gap-3">
+                                    <button
+                                        onClick={() => setShowRatingModal(true)}
+                                        className="px-6 py-2 cursor-pointer bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors font-medium"
+                                    >
+                                        Rate
+                                    </button>
+                                    <button
+                                        onClick={() => setIsBookmarked(!isBookmarked)}
+                                        className={`px-4 py-2 rounded-lg cursor-pointer border-1 border-solid border-gray-600 transition-colors ${isBookmarked ? 'bg-red-500 text-white border-pink-600 border-solid border-1' : 'bg-white text-black-100 hover:bg-red-400 hover:text-white '
+                                            }`}
+                                    >
+                                        <Heart className={`w-5 h-5 ${isBookmarked ? 'fill-current' : ''}`} />
+                                    </button>
+                                    <button className="px-4 py-2 cursor-pointer bg-blue-500 text-white rounded-lg hover:bg-blue-400 transition-colors">
+                                        <Share2 className="w-5 h-5" />
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        {/* Description Section */}
+                        <div className="mb-8">
+                            <h3 className="text-[#000] text-xl font-bold mb-4">User Descriptions</h3>
+
+                            {/* Main Description */}
+                            <div className="bg-secondary-background rounded-lg mb-6">
+                                <div className="flex items-start justify-between mb-3">
+                                    <div className="flex-1">
+                                        <div className='flex justify-between items-start'>
+
+                                            <div className="flex mb-2 items-center">
+                                                <h4 className=" font-semibold text-lg">{postToRender.user_name}</h4>
+                                                <span className="text-[#000000] ms-2">User rating: ({postToRender.userrating?.length})</span>
+                                            </div>
+                                            <div className="ml-4 flex items-center gap-1 text-blue-400">
+                                                <ThumbsUp className="w-4 h-4 fill-current" />
+                                                <span className="font-medium">{postToRender.description.upvote || 0}</span>
+                                            </div>
+                                        </div>
+
+
+                                        <p className=" text-base leading-relaxed mb-4">
+                                            {postToRender.description.description || 'No description provided.'}
+                                        </p>
+
+                                        {/* Metadata */}
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                                            <div className="flex items-center gap-2">
+                                                <Languages className="w-4 h-4" />
+                                                <span>Script: {postToRender.description.scriptLanguage && postToRender.description.scriptLanguage}</span>
+                                            </div>
+                                            <div className="flex items-center gap-2">
+                                                <BookOpen className="w-4 h-4" />
+                                                <span>Language: {postToRender.description.language && postToRender.description.language.join(', ')}</span>
+                                            </div>
+                                            <div className="flex items-center gap-2 ">
+                                                <Calendar className="w-4 h-4" />
+                                                <span>Type: {postToRender.type && postToRender.type}</span>
+                                            </div>
+                                            <div className="flex items-center gap-2 ">
+                                                <MessageSquareWarning className="w-4 h-4" />                                            <span>Topic: {postToRender.topic && postToRender.topic}</span>
+                                            </div>
+                                        </div>
+
+                                        {/* Translation */}
+                                        {/* {post.description.englishTranslation && ( */}
+                                        <div className="mt-4 p-3 bg-white border-1 border-solid border-yellow-400 rounded-lg">
+                                            <h5 className="text-orange-400 font-medium mb-2">English Translation:</h5>
+                                            <p className="text-black italic">"{postToRender.description.englishTranslation || "this is a transation"}"</p>
+                                        </div>
+                                        {/* )} */}
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
+                    {/* Title and Location */}
                 </div>
+                {/* <ImageCarousel
+                    images={Array.isArray(post.images.image) ? post.images.image : placeholderImageArray}
+                /> */}
+                {/* <img src={placeholderImage} /> */}
+
 
                 {/* Comments Section */}
-                <div className="mb-8">
-                    <h3 className="text-white text-xl font-bold mb-6">Top Comments</h3>
-                    <div className="space-y-6">
-                        {comments.map((comment: Comment) => (
+                <div className='card-styling p-4'>
+
+                    <div className="w-full flex justify-between gap-4">
+                        <div className="mb-8">
+                            <h3 className="text-lg font-bold mb-6 pt-2">Top Comments</h3>
+                        </div>
+                        {/* Add Description Button */}
+                        <div className="">
+                            <button
+                                onClick={handleOpen}
+                                className="w-full text-sm px-2 sm:w-auto py-3 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors font-medium flex items-center justify-center gap-2 cursor-pointer"
+                            >
+                                <Plus className="w-5 h-5" />
+                                <span className='pe-2'>
+                                    Add Your Description
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                    <div className="w-auto overflow-y-auto max-h-[780px] pr-2">
+                        {commentsToRender.map((comment: Comment) => (
                             <CommentCard comments={comment} />
                         ))}
                     </div>
-                </div>
 
-
-
-                {/* Add Description Button */}
-                <div className="text-center">
-                    <button
-                        onClick={handleOpen}
-                        className="w-full sm:w-auto px-8 py-3 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors font-medium flex items-center justify-center gap-2 cursor-pointer"
-                    >
-                        <Plus className="w-5 h-5" />
-                        Add Your Description
-                    </button>
                 </div>
             </div>
 
             {/* Rating Modal */}
-            <RatingModal
+            {/* <RatingModal
                 isOpen={showRatingModal}
                 onClose={() => setShowRatingModal(false)}
                 currentRating={userRating}
                 onSubmitRating={handleRating}
+                postId={postId as string}
+            /> */}
+            <RatingModal1
+                isOpen={showRatingModal}
+                onClose={() => setShowRatingModal(false)}
+                currentRating={userRating}
+                onSubmitRating={handleRating}
+                onRatingSubmitted={(success, message) => {
+                    if (success) {
+                        handleRatingSuccess("Rating submitted successfully!");
+                    } else {
+                        handleRatingError(message || "Failed to submit rating.");
+                    }
+                }}
                 postId={postId as string}
             />
         </div>
