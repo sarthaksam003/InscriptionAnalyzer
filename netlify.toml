@@ -1,8 +1,0 @@
-[build]
-  publish = "dist"   # Vite default; change to "build" if that's your output
-
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-  force = true
