@@ -66,3 +66,9 @@
 
     background-position: fixed;
 }
+
+@media screen and (max-width: 769px) {
+    .root-background {
+        background-image: none;
+    }
+}

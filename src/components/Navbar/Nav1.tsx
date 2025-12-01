@@ -16,6 +16,7 @@ interface NavProps {
 
 const Nav: React.FC<NavProps> = ({ scrollToSection }) => {
     const authenticated = isAuthenticated();
+    // const authenticated = true;
     const [mobileNavbarOpen, setMobileNavbarOpen] = useState(false);
     const [isClosing, setIsClosing] = useState(false);
 
@@ -93,31 +94,30 @@ const Nav: React.FC<NavProps> = ({ scrollToSection }) => {
                     <nav className={`top-0 z-50 text-secondary-text navbar-shadow ${scrollPosition > 200 ? "navscrollbehavior" : "w-100C"}`} style={{ backgroundColor: "transparent" }} >
                         <div className=" mx-auto px-4 sm:px-6 lg:px-8">
                             <div className="flex items-center justify-between h-16">
-                                <div className="flex items-center space-x-3 nav-focus-styling">
-                                    {authenticated ? "" : (
-                                        <div className="pt-2 navbar-list" style={{ userSelect: "none" }}>
-                                            <ul className="space-y-2 flex-row text-white footer-links" style={{ display: "flex", flexDirection: "row", gap: "1rem" }}>
-                                                <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(0) }}><a className="footer-link-item-anchor transition-colors">Home</a></li>
-                                                <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(900) }}><a className="footer-link-item-anchor transition-colors">Featured Discoveries</a></li>
-                                                <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(1540) }}><a className="footer-link-item-anchor transition-colors">How it works</a></li>
-                                                <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(2140) }}><a className="footer-link-item-anchor transition-colors">Recent Discoveries</a></li>
-                                                <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(2940) }}><a className="footer-link-item-anchor transition-colors">Community</a></li>
-                                                <li className="footer-link-items cursor-pointer" onClick={() => { scrollToSection(3570) }}><a className="footer-link-item-anchor transition-colors">Get Started</a></li>
-                                            </ul>
-                                        </div>
-                                    )}
+                                {authenticated ? "" : (<div className="flex items-center space-x-3 nav-focus-styling">
+
+                                    <div className="pt-2 navbar-list" style={{ userSelect: "none" }}>
+                                        <ul className="space-y-2 flex-row text-white header-links" style={{ display: "flex", flexDirection: "row", gap: "1rem" }}>
+                                            <li className="header-link-items cursor-pointer" onClick={() => { scrollToSection(0) }}><a className="header-link-item-anchor transition-colors">Home</a></li>
+                                            <li className="header-link-items cursor-pointer" onClick={() => { scrollToSection(900) }}><a className="header-link-item-anchor transition-colors">Featured Discoveries</a></li>
+                                            <li className="header-link-items cursor-pointer" onClick={() => { scrollToSection(1540) }}><a className="header-link-item-anchor transition-colors">How it works</a></li>
+                                            <li className="header-link-items cursor-pointer" onClick={() => { scrollToSection(2140) }}><a className="header-link-item-anchor transition-colors">Recent Discoveries</a></li>
+                                            <li className="header-link-items cursor-pointer" onClick={() => { scrollToSection(2940) }}><a className="header-link-item-anchor transition-colors">Community</a></li>
+                                            <li className="header-link-items cursor-pointer" onClick={() => { scrollToSection(3570) }}><a className="header-link-item-anchor transition-colors">Get Started</a></li>
+                                        </ul>
+                                    </div>
                                     {mobileNavbarOpen ? <X onClick={openMobileNavbarHandler} /> :
                                         <Menu className="hamburger-icon" onClick={openMobileNavbarHandler} />
                                     }
-                                </div>
-                                <div className="hidden md:flex space-x-6">
+                                </div>)}
+                                <div className="hidden md:flex space-x-6 header-links header-link-items">
                                     {linksToShow.map(({ path, label, end }) => (
                                         <NavLink
                                             key={path}
                                             to={path}
                                             end={end}
                                             className={({ isActive }) =>
-                                                `hover:text-primary-dark transition-colors ${isActive ? "text-primary-dark font-semibold" : ""
+                                                `text-white transition-colors ${isActive ? "text-white border-b-2 font-semibold" : ""
                                                 }`
                                             }
                                         >
@@ -154,12 +154,12 @@ const Nav: React.FC<NavProps> = ({ scrollToSection }) => {
                                 {authenticated ? "" : (
                                     <div className="pt-2 ">
                                         <ul className="mt-15 space-y-10 flex flex-col items-center text-white">
-                                            <li className="footer-link-items cursor-pointer" onClick={() => handleNavClick(0)}><a className="footer-link-item-anchor transition-colors">Home</a></li>
-                                            <li className="footer-link-items cursor-pointer" onClick={() => handleNavClick(1100)}><a className="footer-link-item-anchor transition-colors">Featured Discoveries</a></li>
-                                            <li className="footer-link-items cursor-pointer" onClick={() => handleNavClick(2080)}><a className="footer-link-item-anchor transition-colors">How it works</a></li>
-                                            <li className="footer-link-items cursor-pointer" onClick={() => handleNavClick(3200)}><a className="footer-link-item-anchor transition-colors">Recent Discoveries</a></li>
-                                            <li className="footer-link-items cursor-pointer" onClick={() => handleNavClick(4500)}><a className="footer-link-item-anchor transition-colors">Community</a></li>
-                                            <li className="footer-link-items cursor-pointer" onClick={() => handleNavClick(5725)}><a className="footer-link-item-anchor transition-colors">Get Started</a></li>
+                                            <li className="header-link-items cursor-pointer" onClick={() => handleNavClick(0)}><a className="header-link-item-anchor transition-colors">Home</a></li>
+                                            <li className="header-link-items cursor-pointer" onClick={() => handleNavClick(1100)}><a className="header-link-item-anchor transition-colors">Featured Discoveries</a></li>
+                                            <li className="header-link-items cursor-pointer" onClick={() => handleNavClick(2080)}><a className="header-link-item-anchor transition-colors">How it works</a></li>
+                                            <li className="header-link-items cursor-pointer" onClick={() => handleNavClick(3200)}><a className="header-link-item-anchor transition-colors">Recent Discoveries</a></li>
+                                            <li className="header-link-items cursor-pointer" onClick={() => handleNavClick(4500)}><a className="header-link-item-anchor transition-colors">Community</a></li>
+                                            <li className="header-link-items cursor-pointer" onClick={() => handleNavClick(5725)}><a className="header-link-item-anchor transition-colors">Get Started</a></li>
                                         </ul>
                                     </div>
                                 )}
