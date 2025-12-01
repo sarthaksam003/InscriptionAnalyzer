@@ -54,8 +54,8 @@ const Statistics: React.FC = () => {
                         return (
                             <div key={index} className="text-center p-6 bg-primary-background/50 rounded-xl backdrop-blur-sm border border-slate-700/50 secondary-text-dark cursor-pointer">
                                 <IconComponent className={`w-8 h-8 mx-auto mb-3 ${stat.color}`} />
-                                <div className="text-3xl font-bold mb-1">{stat.value}</div>
-                                <div className="secondary-text-dark">{stat.label}</div>
+                                <div className="sm:text-3xl font-bold mb-1 md:text-2xl">{stat.value}</div>
+                                <div className="secondary-text-dark wrap-break-word">{stat.label}</div>
                             </div>
                         );
                     })}

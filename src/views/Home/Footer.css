@@ -49,14 +49,51 @@
     display: block;
 }
 
-@media screen and (max-height: 426px) {
+.header-links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+}
+
+.header-link-items {
+    display: table-cell;
+    position: relative;
+    padding: 0;
+}
+
+.header-link-items a {
+    color: #fff;
+    text-decoration: none;
+    position: relative;
+}
+
+.header-link-items a:after {
+    background: none repeat scroll 0 0 transparent;
+    bottom: -10;
+    content: "";
+    display: block;
+    height: 2px;
+    left: 50%;
+    position: absolute;
+    background: #fff;
+    transition: width 0.3s ease 0s, left 0.3s ease 0s;
+    width: 0;
+}
+
+.header-link-items a:hover:after {
+    width: 100%;
+    left: 0;
+}
+
+@media screen and (max-height: 769px) {
     .footer-links {
         margin-top: 40px;
     }
 
 }
 
-@media screen and (max-width: 440px) {
+@media screen and (max-width: 767px) {
     .navbar-list {
         display: none;
     }
@@ -74,7 +111,7 @@
 
 }
 
-@media screen and (max-width: 440px) {
+@media screen and (max-width: 769px) {
     
     .footer-logo-section {
         display: flex !important;
