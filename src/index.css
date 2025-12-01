@@ -44,6 +44,15 @@
   box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
 }
 
+.parallax-bg {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background-size: auto;
+  background-position: top;
+  border-radius: 30px
+}
+
 .card-styling {
   background: #fff7dc;
   backdrop-filter: blur(10px);
@@ -183,8 +192,9 @@
     transform: rotateY(360deg);
   }
 }
+
 .cdacSpinner {
-  animation: spiny 2s linear infinite!important;
+  animation: spiny 2s linear infinite !important;
 }
 
 .footer-links-container-mob {
@@ -197,6 +207,14 @@
 
 .navbar-list-mob {
   display: none !important;
+}
+
+.parallax-bg-pc {
+  display: block;
+}
+
+.parallax-bg-mob {
+  display: none;
 }
 
 @media screen and (max-width: 441px) {
@@ -249,4 +267,11 @@
     display: flex !important;
   }
 
+  .parallax-bg-pc {
+    display: none;
+  }
+
+  .parallax-bg-mob {
+    display: block;
+  }
 }
