@@ -7,7 +7,7 @@ const HeroSection = () => {
 
     return (
         <Parallax blur={0} bgImage={parallaxBg} bgImageAlt="the cat" strength={600} style={{ width: "100%", padding: "0", margin: "0", backgroundSize: "cover", backgroundPosition: "top", borderRadius: "30px" }}>
-            <section className="relative overflow-hidden" style={{ minHeight: "500px", background: "rgba(0,0,0,0.5)" }}>
+            <section className="relative overflow-hidden" style={{ minHeight: "500px", background: "rgba(0,0,0,0.7)" }}>
                 {/* <section className="relative overflow-hidden" style={{ minHeight: "500px" }}> */}
                 <div className="w-full h-full" style={{ minHeight: "inherit", display: "flex", justifyContent: "center", alignItems: "center" }}>
                     <div className="text-center mb-12">
