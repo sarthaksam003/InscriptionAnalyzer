@@ -1,12 +1,11 @@
 .stats-mob {
     display: none;
 }
-
 .stats-pc {
     display: block;
 }
 
-@media screen and (max-width: 441px) {
+@media screen and (max-width: 769px) {
     .stats-mob {
         display: block;
     }

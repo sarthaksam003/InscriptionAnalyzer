@@ -1,21 +1,21 @@
 import { Upload } from "lucide-react"
 import { NavLink } from "react-router-dom";
 import { Parallax } from 'react-parallax';
-// import parallaxBg from "@assets/parallaxImages/banner111.jpg";
+import parallaxBg from "@assets/parallaxImages/banner.png";
 const HeroSection = () => {
 
     return (
-        <Parallax blur={0} bgImage={""} bgImageAlt="the cat" strength={0} style={{ borderRadius: "30px", backgroundSize: "cover", backgroundPosition: "bottom" }}>
-            {/* <section className="relative overflow-hidden" style={{ minHeight: "500px", background: "rgba(0,0,0,0.5)" }}> */}
-            <section className="relative overflow-hidden" style={{ minHeight: "500px" }}>
-                <div className="w-full h-full" style={{ minHeight: "inherit", display: "flex", justifyContent: "center", alignItems: "center"}}>
+        <Parallax blur={0} bgImage={parallaxBg} bgImageAlt="the cat" strength={600} style={{ width: "100%", padding: "0", margin: "0", backgroundSize: "cover", backgroundPosition: "top", borderRadius: "30px"  }}>
+            <section className="relative overflow-hidden" style={{ minHeight: "500px", background: "rgba(0,0,0,0.5)" }}>
+            {/* <section className="relative overflow-hidden" style={{ minHeight: "500px" }}> */}
+                <div className="w-full h-full" style={{ minHeight: "inherit", display: "flex", justifyContent: "center", alignItems: "center" }}>
                     <div className="text-center mb-12">
-                        <h2 className="text-5xl md:text-6xl font-bold mb-6 text-[#000000]">
-                        {/* <h2 className="text-5xl md:text-6xl font-bold mb-6 text-[#ffffff]"> */}
+                        {/* <h2 className="text-5xl md:text-6xl font-bold mb-6 text-[#000000]"> */}
+                            <h2 className="text-5xl md:text-6xl font-bold mb-6 text-[#ffffff]">
                             Decode Ancient Wisdom Together
                         </h2>
-                        <p className="text-xl text-[#000000] max-w-3xl mx-auto mb-8">
-                        {/* <p className="text-xl text-[#ffffff] max-w-3xl mx-auto mb-8"> */}
+                        {/* <p className="text-xl text-[#000000] max-w-3xl mx-auto mb-8"> */}
+                            <p className="text-xl text-[#ffffff] max-w-3xl mx-auto mb-8">
                             Join the C-DAC's collaborative platform for archaeological inscriptions.
                             Discover, transcribe, translate, and preserve humanity's written heritage.
                         </p>

@@ -20,7 +20,9 @@ const HomePage: React.FC = () => {
     <>
       {/* Hero Section */}
       <FadeInWrapper>
-        <HeroSection1 />
+        <div className={styles["hero-wrapper"]}>
+          <HeroSection1 />
+        </div>
         {/* <HeroSection /> */}
       </FadeInWrapper>
 

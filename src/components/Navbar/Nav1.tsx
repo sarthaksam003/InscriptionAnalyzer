@@ -15,8 +15,8 @@ interface NavProps {
 }
 
 const Nav: React.FC<NavProps> = ({ scrollToSection }) => {
-    const authenticated = isAuthenticated();
-    // const authenticated = true;
+    // const authenticated = isAuthenticated();
+    const [authenticated, ToggleAuthenticated] = useState(false);
     const [mobileNavbarOpen, setMobileNavbarOpen] = useState(false);
     const [isClosing, setIsClosing] = useState(false);
 
@@ -129,18 +129,18 @@ const Nav: React.FC<NavProps> = ({ scrollToSection }) => {
                                     <div className="ps-4 flex items-center justify-between">
                                         {authenticated && (
                                             <button
-                                                onClick={logout}
-                                                className="bg-primary-dark cursor-pointer hover:bg-primary/80 px-4 py-2 rounded-lg font-medium transition-colors"
-                                                style={{ border: "0.1rem solid white" }}
+                                                // onClick={logout}
+                                                onClick={() => ToggleAuthenticated(false)}
+                                                className="bg-primary-dark text-white border-2 border-white cursor-pointer hover:bg-primary/80 px-4 py-2 rounded-lg font-medium transition-colors"
                                             >
                                                 Logout
                                             </button>
                                         )}
                                         {!authenticated && (
                                             <button
-                                                onClick={logout}
-                                                className="bg-primary-light cursor-pointer text-primary-text hover:bg-primary/80 px-4 py-2 rounded-lg font-medium transition-colors"
-                                                style={{ border: "0.1rem solid white" }}
+                                                // onClick={logout}
+                                                onClick={() => ToggleAuthenticated(true)}
+                                                className="bg-primary-light border-2 border-white cursor-pointer text-primary-text hover:bg-primary/80 px-4 py-2 rounded-lg font-medium transition-colors"
                                             >
                                                 Login
                                             </button>
