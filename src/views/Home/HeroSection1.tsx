@@ -2,20 +2,22 @@ import { Upload } from "lucide-react"
 import { NavLink } from "react-router-dom";
 import { Parallax } from 'react-parallax';
 import parallaxBg from "@assets/parallaxImages/banner.png";
+import cdacRoundLogo from "@assets/cdacroundlogo.png";
 const HeroSection = () => {
 
     return (
-        <Parallax blur={0} bgImage={parallaxBg} bgImageAlt="the cat" strength={600} style={{ width: "100%", padding: "0", margin: "0", backgroundSize: "cover", backgroundPosition: "top", borderRadius: "30px"  }}>
+        <Parallax blur={0} bgImage={parallaxBg} bgImageAlt="the cat" strength={600} style={{ width: "100%", padding: "0", margin: "0", backgroundSize: "cover", backgroundPosition: "top", borderRadius: "30px" }}>
             <section className="relative overflow-hidden" style={{ minHeight: "500px", background: "rgba(0,0,0,0.5)" }}>
-            {/* <section className="relative overflow-hidden" style={{ minHeight: "500px" }}> */}
+                {/* <section className="relative overflow-hidden" style={{ minHeight: "500px" }}> */}
                 <div className="w-full h-full" style={{ minHeight: "inherit", display: "flex", justifyContent: "center", alignItems: "center" }}>
                     <div className="text-center mb-12">
+                        <img src={cdacRoundLogo} alt="C-DAC Logo" className="mx-auto mb-6 w-28 h-28" />
                         {/* <h2 className="text-5xl md:text-6xl font-bold mb-6 text-[#000000]"> */}
-                            <h2 className="text-5xl md:text-6xl font-bold mb-6 text-[#ffffff]">
+                        <h2 className="text-5xl md:text-6xl font-bold mb-6 text-[#ffffff]">
                             Decode Ancient Wisdom Together
                         </h2>
                         {/* <p className="text-xl text-[#000000] max-w-3xl mx-auto mb-8"> */}
-                            <p className="text-xl text-[#ffffff] max-w-3xl mx-auto mb-8">
+                        <p className="text-xl text-[#ffffff] max-w-3xl mx-auto mb-8">
                             Join the C-DAC's collaborative platform for archaeological inscriptions.
                             Discover, transcribe, translate, and preserve humanity's written heritage.
                         </p>
