@@ -7,6 +7,7 @@ import AuthPage from "@views/Auth/AuthPage";
 import Feed from "@views/Feed/Feed";
 import Gallery from "@views/Gallery/Gallery";
 import Profile from "@views/Profile/Profile";
+import Profile1 from "@views/Profile/Profile1";
 import Setting from "@views/Setting/Setting";
 import { Navigate } from "react-router-dom";
 // import ParallaxHome from "@/views/Home/ParallaxHome";
@@ -65,7 +66,7 @@ const MainRoutes = {
       path: 'profile',
       element: (
         // <ProtectedRoute>
-          <Profile />
+          <Profile1 />
         // </ProtectedRoute>
       )
     },

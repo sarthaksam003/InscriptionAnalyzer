@@ -142,6 +142,56 @@
   background-color: #4c49ea;
 }
 
+/* Stats on profile styling */
+
+
+
+.pr-courses-item_link:hover .pr-courses-item_bg {
+  -webkit-transform: scale(10);
+  -ms-transform: scale(10);
+  transform: scale(10);
+}
+
+.pr-courses-item_bg {
+  height: 50px;
+  width: 50px;
+  background-color: #f9b234;
+
+  z-index: 1;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -127%);
+  /* Center the circle relative to its parent */
+
+  border-radius: 50%;
+
+  -webkit-transition: all .5s ease;
+  -o-transition: all .5s ease;
+  transition: all .5s ease;
+}
+
+.pr-courses_item:nth-child(2n) .pr-courses-item_bg {
+  background-color: #3ecd5e;
+}
+
+.pr-courses_item:nth-child(3n) .pr-courses-item_bg {
+  background-color: #e44002;
+}
+
+.pr-courses_item:nth-child(4n) .pr-courses-item_bg {
+  background-color: #952aff;
+}
+
+.pr-courses_item:nth-child(5n) .pr-courses-item_bg {
+  background-color: #cd3e94;
+}
+
+.pr-courses_item:nth-child(6n) .pr-courses-item_bg {
+  background-color: #4c49ea;
+}
+
+
 
 
 @media only screen and (max-width: 767px) {

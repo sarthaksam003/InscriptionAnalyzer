@@ -59,7 +59,7 @@ const ContributionsList: React.FC<ContributionsListProps> = ({ comments }) => {
     return (
       <Link to="/profile/contributions">
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-xl font-bold text-white">My Contributions</h2>
+          <h2 className="text-xl font-bold text-black">My Contributions</h2>
           <button
             onClick={() => setViewAll(!viewAll)}
             className="text-orange-500 hover:text-orange-400 text-sm font-medium outline-none focus:outline-none cursor-pointer"
@@ -81,7 +81,7 @@ const ContributionsList: React.FC<ContributionsListProps> = ({ comments }) => {
                 />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between mb-2">
-                    <h3 className="text-white font-medium text-sm leading-tight">{post.description}</h3>
+                    <h3 className="text-black font-medium text-sm leading-tight">{post.description}</h3>
                     <div className="flex items-center gap-1 text-yellow-500 text-xs ml-2">
                       <Heart className="w-3 h-3 fill-current" />
                       {post.upvote}
@@ -111,7 +111,7 @@ const ContributionsList: React.FC<ContributionsListProps> = ({ comments }) => {
   return (
     <div>
       <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl font-bold text-white">My Contributions</h2>
+        <h2 className="text-xl font-bold text-black">My Contributions</h2>
         <button
           onClick={() => setViewAll(!viewAll)}
           className="text-orange-500 hover:text-orange-400 text-sm font-medium"
