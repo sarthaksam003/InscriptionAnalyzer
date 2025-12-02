@@ -2,14 +2,14 @@ import type React from "react";
 import type { User } from "@/types";
 import { Share } from "lucide-react";
 import profileImg from "@assets/user/profile.png";
-import coverPhoto from "@assets/parallaxImages/banner11.webp"
+import coverPhoto from "@assets/parallaxImages/banner111.jpg"
 interface ProfileHeaderProps {
   user: User;
 }
 
 const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user }) => {
   return (
-    <div className="rounded-lg pt-6 pb-6 mb-50 border-1 border-slate-800/50" style={{ minHeight: "400px", background: `url(${coverPhoto})`, position: "relative" }}>
+    <div className="rounded-lg pt-6 pb-6 mb-50 border-1 border-slate-800/50" style={{ minHeight: "400px", background: `url(${coverPhoto})`, position: "relative", backgroundRepeat: "no-repeat", backgroundAttachment: "fixed", backgroundPosition: "center", backgroundSize: "cover" }}>
       <div className="flex flex-col items-center" style={{ position: "absolute", bottom: 0, left: "50%", transform: "translate(-50%, 78%)" }}>
         <div className="relative">
           {/* only the first leter of the name */}
@@ -24,7 +24,7 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user }) => {
               (e.currentTarget as HTMLImageElement).src = profileImg;
             }}
           /> */}
-          <div className="absolute -bottom-1 -right-1 bg-orange-500 text-white text-xs px-2 py-1 rounded-full">
+          <div className="absolute font-bold -bottom-1 -right-1 bg-orange-500 text-white text-xs px-2 py-1 rounded-full">
             6
           </div>
         </div>
