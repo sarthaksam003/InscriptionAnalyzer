@@ -505,7 +505,7 @@ const InscriptionDetailsPage: React.FC = () => {
                     />
                     <div className='card-styling py-4 px-5'>
 
-                        <div className='flex justify-between items-start  '>
+                        <div className='flex justify-between items-start post-rating-like-share'>
 
                             <div className="">
                                 <span className="text-[#000] text-2xl md:text-3xl font-bold">
@@ -518,7 +518,7 @@ const InscriptionDetailsPage: React.FC = () => {
                             </div>
 
                             {/* Rating and Actions */}
-                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                            <div className="flex sm:flex-row sm:items-center sm:justify-between gap-4">
                                 <div className="flex items-center gap-4">
                                     {postToRender.rating && <StarRating rating={postToRender.rating} />}
                                 </div>

@@ -1,7 +1,7 @@
 import type React from "react";
 import type { User } from "@/types";
 import { Share } from "lucide-react";
-import profileImg from "@assets/user/profile.png";
+// import profileImg from "@assets/user/profile.png";
 import coverPhoto from "@assets/parallaxImages/banner111.jpg"
 interface ProfileHeaderProps {
   user: User;
@@ -29,7 +29,7 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user }) => {
           </div>
         </div>
 
-        <div className="flex-1 sm:text-center">
+        <div className="flex-1 sm:text-center mt-4 w-100 text-center">
           <h1 className="text-2xl font-bold text-black mb-2">{user.name}</h1>
           <p className="text-black mb-4">Archaeology enthusiast & digital volunteer</p>
 

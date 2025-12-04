@@ -16,7 +16,7 @@ const StatsGrid: React.FC<StatsGridProps> = ({ stats }) => {
 
     return (
         <div className="mb-6">
-            <h2 className="text-xl font-bold text-black mb-4">Dashboard Stats</h2>
+            <h2 className="text-xl font-bold text-black ">Dashboard Stats</h2>
             <section className="py-16 bg-secondary-background/30">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ">
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-6 ag-courses_item">

@@ -190,7 +190,12 @@ const Profile: React.FC = () => {
         {/* render header/stats only if we have user data */}
         {UserDetails && <ProfileHeader user={UserDetails} />}
         {/* {UserDetails && <StatsGrid stats={UserDetails} />} */}
-        {UserDetails && <StatsGrid1 stats={UserDetails} />}
+        {UserDetails &&
+          <>
+            <div className='profile-stats-pc'><StatsGrid1 stats={UserDetails} /></div>
+            <div className='profile-stats-mob'><StatsGrid stats={UserDetails} /></div>
+          </>
+        }
 
         {/* render gallery and contributions with fallback posts/comments */}
         {posts && posts.length > 0 ? (

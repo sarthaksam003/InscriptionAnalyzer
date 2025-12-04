@@ -121,7 +121,7 @@ const CommentCard: React.FC<CommentCardProps> = ({ comments }) => {
   // }
 
   return (
-    <div className="border-solid border-yellow-700 rounded-lg bg-white mb-6 p-2">
+    <div className="border-1 border-solid border-yellow-400 rounded-lg bg-white mb-6 p-2">
       <div className="flex items-start justify-between mb-3">
         <div className="flex-1">
           <h4 className="text-orange-400 font-semibold text-lg mb-1">{comments.username}</h4>

@@ -64,7 +64,7 @@ const Nav: React.FC<NavProps> = ({ scrollToSection }) => {
         return () => {
             window.removeEventListener('scroll', handleScroll);
         };
-    }, []);
+    }, [mobileNavbarOpen, openMobileNavbarHandler, setMobileNavbarOpen]);
 
     return (
         <>
@@ -121,8 +121,8 @@ const Nav: React.FC<NavProps> = ({ scrollToSection }) => {
                                                 <li className="header-link-items cursor-pointer" onClick={() => { scrollToSection(3570) }}><a className="header-link-item-anchor transition-colors">Get Started</a></li>
                                             </ul>
                                         </div>)}
-                                    {mobileNavbarOpen ? <X onClick={openMobileNavbarHandler} /> :
-                                        <Menu className="hamburger-icon" onClick={openMobileNavbarHandler} />
+                                    {mobileNavbarOpen ? <X className='text-white' onClick={openMobileNavbarHandler} /> :
+                                        <Menu className="hamburger-icon text-white" onClick={openMobileNavbarHandler} />
                                     }
                                 </div>
                                 {/* <div className="hidden md:flex justify-start borderRed space-x-6 header-links header-link-items hide-these-mobile-view">

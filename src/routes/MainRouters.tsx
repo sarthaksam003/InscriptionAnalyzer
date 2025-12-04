@@ -1,4 +1,4 @@
-import { ProtectedRoute, PublicRoute } from "@/layouts/ProtectedLayOut/ProtectedLayout";
+// import { ProtectedRoute, PublicRoute } from "@/layouts/ProtectedLayOut/ProtectedLayout";
 import HomePage from "@/views/Home/Home";
 import InscriptionDetails from "@/views/InscriptionDetailPage.tsx/InscriptionDetails";
 import Upload from "@/views/Upload/Upload";
@@ -6,11 +6,11 @@ import BaseLayout from "@layouts/MainLayout/BaseLayout";
 import AuthPage from "@views/Auth/AuthPage";
 import Feed from "@views/Feed/Feed";
 import Gallery from "@views/Gallery/Gallery";
-import Profile from "@views/Profile/Profile";
+// import Profile from "@views/Profile/Profile";
 import Profile1 from "@views/Profile/Profile1";
 import Setting from "@views/Setting/Setting";
 import { Navigate } from "react-router-dom";
-// import ParallaxHome from "@/views/Home/ParallaxHome";
+
 const MainRoutes = {
   path: '/',
   element: <BaseLayout />,
@@ -26,7 +26,6 @@ const MainRoutes = {
     {
       path: 'home',
       element: (
-        // <ParallaxHome />
         <HomePage />
       )
     },

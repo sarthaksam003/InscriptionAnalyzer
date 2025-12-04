@@ -12,7 +12,7 @@ const Footer: React.FC = () => {
                             <img src={logo} alt="company Logo" className="h-11" />
                             <div>
                                 <h4 className="font-bold text-primary-text dark:text-white">C-DAC Inscriptions Platform</h4>
-                                <p className="text-sm text-primary-text dark:text-gray-300">Centre for Development of Advanced Computing</p>
+                                <p className="text-sm text-primary-text dark:text-white">Centre for Development of Advanced Computing</p>
                             </div>
                         </div>
                         <div className="text-primary-text dark:text-white mb-4 footer-logo-caption">
@@ -62,7 +62,7 @@ const Footer: React.FC = () => {
                     </div>
                 </div>
 
-                <div className="border-t border-white-700 dark:border-slate-600 mt-12 pt-8 text-center text-primary-text dark:text-white">
+                <div className="border-t border-white-700 dark:border-white mt-12 pt-8 text-center text-primary-text dark:text-white">
                     <p>&copy; 2025 Centre for Development of Advanced Computing (C-DAC). All rights reserved.</p>
                 </div>
             </div>

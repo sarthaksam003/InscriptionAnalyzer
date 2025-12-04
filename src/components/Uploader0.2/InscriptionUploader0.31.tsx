@@ -800,8 +800,9 @@ const EnhancedInscriptionUploader: React.FC = () => {
                     fullWidth
                   >
                     <MenuItem value={"Stone"}>Stone</MenuItem>
-                    <MenuItem value={"Leaf"}>Leaf</MenuItem>
-                    <MenuItem value={"Bark"}>Bark</MenuItem>
+                    <MenuItem value={"Metal"}>Metal</MenuItem>
+                    {/* <MenuItem value={"Leaf"}>Leaf</MenuItem>
+                    <MenuItem value={"Bark"}>Bark</MenuItem> */}
                   </TextField>
                 </Grid>
               </Grid>

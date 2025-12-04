@@ -4,20 +4,7 @@ import StatsGrid from './StatsGrid';
 import ImageGallery from './ImageGallery';
 import ContributionsList from './ContributionsList';
 import { Suspense, use, useEffect, useState } from 'react';
-// Mock data based on your data structure
 
-
-// Profile Header Component
-
-// Stats Dashboard Component
-
-
-// Image Gallery Component
-
-
-// Contributions Component
-
-// Main Dashboard Component
 const Profile = () => {
   const [UserDetails, SetUserDetails] = useState(null);
   const [isLoading, setIsLoading] = useState(true);

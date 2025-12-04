@@ -217,6 +217,14 @@
   display: none;
 }
 
+.profile-stats-pc {
+  display: block
+}
+
+.profile-stats-mob {
+  display: none
+}
+
 @media screen and (max-width: 441px) {
   .navbar-list {
     display: none !important;
@@ -268,7 +276,7 @@
   }
 
   .hide-these-mobile-view {
-    display: none!important;
+    display: none !important;
   }
 
   .parallax-bg-pc {
@@ -278,4 +286,22 @@
   .parallax-bg-mob {
     display: block;
   }
+
+  .profile-stats-pc {
+    display: none
+  }
+
+  .profile-stats-mob {
+    display: block
+  }
+
+  .post-rating-like-share {
+    flex-direction: column;
+    /* align-items: center; */
+  }
+
+  .post-rating-like-share>div {
+    margin-bottom: 1rem;
+  }
+
 }
