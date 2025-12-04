@@ -2,12 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { ThumbsUp, MapPin, Calendar, Languages, BookOpen, Share2, Heart, Plus, MessageSquareWarning } from 'lucide-react';
 import StarRating from './StarRating';
 import CommentCard from './CommentCard';
-import RatingModal from './RatingModal';
+// import RatingModal from './RatingModal';
 import { useParams } from 'react-router-dom';
-import Model from './Model';
+// import Model from './Model';
 import Modal from './Modal';
-import ImageCarousel from './ImageCarousel';
-import { FaSpinner } from 'react-icons/fa';
+// import ImageCarousel from './ImageCarousel';
+// import { FaSpinner } from 'react-icons/fa';
 import placeholderImage1 from '@/assets/parallaxImages/banner.png';
 import placeholderImage2 from '@/assets/parallaxImages/banner2.jpg';
 import placeholderImage3 from '@/assets/parallaxImages/banner3.jpg';
@@ -347,6 +347,78 @@ const InscriptionDetailsPage: React.FC = () => {
             upvote: 0,
             userVote: [],
         }
+        , {
+            _id: "dummy-comment-9",
+            postId: "dummy-id",
+            userId: "dummy-user-9",
+            username: "Manny Quinn",
+            userImageUrl: placeholderImage4,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+            description: "Yet another dummy comment for testing.",
+            upvote: 0,
+            userVote: [],
+        }
+        , {
+            _id: "dummy-comment-10",
+            postId: "dummy-id",
+            userId: "dummy-user-10",
+            username: "Lee Keybumm",
+            userImageUrl: placeholderImage4,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+            description: "Yet another dummy comment for testing.",
+            upvote: 0,
+            userVote: [],
+        }
+        , {
+            _id: "dummy-comment-11",
+            postId: "dummy-id",
+            userId: "dummy-user-11",
+            username: "Hugh Janice",
+            userImageUrl: placeholderImage4,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+            description: "Yet another dummy comment for testing.",
+            upvote: 0,
+            userVote: [],
+        }
+        , {
+            _id: "dummy-comment-12",
+            postId: "dummy-id",
+            userId: "dummy-user-12",
+            username: "Mike Litoris",
+            userImageUrl: placeholderImage4,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+            description: "Yet another dummy comment for testing.",
+            upvote: 0,
+            userVote: [],
+        }
+        , {
+            _id: "dummy-comment-13",
+            postId: "dummy-id",
+            userId: "dummy-user-13",
+            username: "Juggs McBulge",
+            userImageUrl: placeholderImage4,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+            description: "Yet another dummy comment for testing.",
+            upvote: 0,
+            userVote: [],
+        }
+        , {
+            _id: "dummy-comment-14",
+            postId: "dummy-id",
+            userId: "dummy-user-14",
+            username: "Doctor Acula",
+            userImageUrl: placeholderImage4,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+            description: "Yet another dummy comment for testing.",
+            upvote: 0,
+            userVote: [],
+        }
     ];
 
     // Ensure dummy data is rendered when loading is false
@@ -558,6 +630,7 @@ const InscriptionDetailsPage: React.FC = () => {
                         {commentsToRender.map((comment: Comment) => (
                             <CommentCard comments={comment} />
                         ))}
+                        <div className="text-sm text-center text-gray-500">No more comments</div>
                     </div>
 
                 </div>

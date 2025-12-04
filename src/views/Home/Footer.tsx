@@ -15,7 +15,7 @@ const Footer: React.FC = () => {
                                 <p className="text-sm text-primary-text dark:text-gray-300">Centre for Development of Advanced Computing</p>
                             </div>
                         </div>
-                        <div className="text-primary-text dark:text-gray-300 mb-4 footer-logo-caption">
+                        <div className="text-primary-text dark:text-white mb-4 footer-logo-caption">
                             Empowering collaborative archaeological research through technology and community engagement.
                         </div>
                     </div>
@@ -62,7 +62,7 @@ const Footer: React.FC = () => {
                     </div>
                 </div>
 
-                <div className="border-t border-white-700 dark:border-slate-600 mt-12 pt-8 text-center text-primary-text dark:text-gray-300">
+                <div className="border-t border-white-700 dark:border-slate-600 mt-12 pt-8 text-center text-primary-text dark:text-white">
                     <p>&copy; 2025 Centre for Development of Advanced Computing (C-DAC). All rights reserved.</p>
                 </div>
             </div>

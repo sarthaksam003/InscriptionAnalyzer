@@ -824,11 +824,11 @@ const EnhancedInscriptionUploader: React.FC = () => {
               />
             </Box>
             {/* Upload Button */}
-            <div className="mt-8 space-y-4">
+            <div className="mt-9 space-y-4">
               <button
                 onClick={handleUpload}
                 disabled={!photos.length || isUploading}
-                className="w-full px-6 py-4 bg-orange-600 hover:bg-orange-700 disabled:bg-gray-700 disabled:cursor-not-allowed text-white rounded-lg font-medium transition flex items-center justify-center gap-2"
+                className="w-full px-6 py-3 bg-orange-600 hover:bg-orange-700 disabled:bg-gray-700 disabled:cursor-not-allowed text-white rounded-lg font-medium transition flex items-center justify-center gap-2"
               >
                 {isUploading ? (
                   <>

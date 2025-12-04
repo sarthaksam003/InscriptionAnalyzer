@@ -267,6 +267,10 @@
     display: flex !important;
   }
 
+  .hide-these-mobile-view {
+    display: none!important;
+  }
+
   .parallax-bg-pc {
     display: none;
   }

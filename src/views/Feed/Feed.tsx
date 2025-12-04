@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Search } from 'lucide-react';
-import FilterBar from './FilterBar';
+// import { Search } from 'lucide-react';
+// import FilterBar from './FilterBar';
 import DiscoveryCard from './DiscoveryCard';
 import dummyPosts from "@/Db/feeds";
 // import { getTokenFromCookie } from '@/utils/cookieUtils';

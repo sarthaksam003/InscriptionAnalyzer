@@ -112,13 +112,16 @@
 }
 
 @media screen and (max-width: 769px) {
-    
+
     .footer-logo-section {
         display: flex !important;
         flex-direction: column !important;
         align-items: center !important;
     }
-    .footer-logo-caption{
+
+    .footer-logo-caption {
         text-align: center;
     }
+
+
 }
