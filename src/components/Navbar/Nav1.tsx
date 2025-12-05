@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from "react";
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 import logo from "@assets/Frame1.png"
 import { NavLink } from "react-router-dom";
 import { isAuthenticated, logout } from "@/utils/auth";
 import { Home, LogIn, LogOut, Menu, Newspaper, Upload, X, type LucideIcon } from "lucide-react";
 import meityLogo from "@assets/meitylogo2.png";
-import TravelExploreOutlinedIcon from '@mui/icons-material/TravelExploreOutlined';
 import DynamicFeedOutlinedIcon from '@mui/icons-material/DynamicFeedOutlined';
 import AccountBoxOutlinedIcon from '@mui/icons-material/AccountBoxOutlined';
 interface NavItem {
@@ -42,14 +41,12 @@ const Nav: React.FC<NavProps> = ({ scrollToSection }) => {
 
     const openMobileNavbarHandler = () => {
         if (mobileNavbarOpen) {
-            // If closing, trigger the closing animation
             setIsClosing(true);
             setTimeout(() => {
                 setMobileNavbarOpen(false);
                 setIsClosing(false);
-            }, 300); // Match this with your animation duration
+            }, 300); 
         } else {
-            // If opening, just open it
             setMobileNavbarOpen(true);
         }
     }
@@ -133,21 +130,6 @@ const Nav: React.FC<NavProps> = ({ scrollToSection }) => {
                                         <Menu className="hamburger-icon text-white" onClick={openMobileNavbarHandler} />
                                     }
                                 </div>
-                                {/* <div className="hidden md:flex justify-start borderRed space-x-6 header-links header-link-items hide-these-mobile-view">
-                                    {linksToShow.map(({ path, label, end }) => (
-                                        <NavLink
-                                            key={path}
-                                            to={path}
-                                            end={end}
-                                            className={({ isActive }) =>
-                                                `text-white transition-colors ${isActive ? "text-white border-b-2 font-semibold" : ""
-                                                }`
-                                            }
-                                        >
-                                            {label}
-                                        </NavLink>
-                                    ))}
-                                </div> */}
                                 <div className="flex justify-between items-center space-x-3">
                                     <div className="ps-4 flex items-center justify-between">
                                         {authenticated && (
@@ -173,58 +155,10 @@ const Nav: React.FC<NavProps> = ({ scrollToSection }) => {
                                 </div>
                             </div>
                         </div>
-                        {/* {mobileNavbarOpen &&
-                            <div className={`mobile-navbar ${isClosing ? 'mobile-navbar-closing' : ''}`}>
-                                {authenticated ? "" : (
-                                    <div className="pt-2 ">
-                                        <ul className="mt-15 space-y-10 flex flex-col items-center text-white">
-                                            <li className="header-link-items cursor-pointer" onClick={() => handleNavClick(0)}><a className="header-link-item-anchor transition-colors">Home</a></li>
-                                            <li className="header-link-items cursor-pointer" onClick={() => handleNavClick(1100)}><a className="header-link-item-anchor transition-colors">Featured Discoveries</a></li>
-                                            <li className="header-link-items cursor-pointer" onClick={() => handleNavClick(2080)}><a className="header-link-item-anchor transition-colors">How it works</a></li>
-                                            <li className="header-link-items cursor-pointer" onClick={() => handleNavClick(3200)}><a className="header-link-item-anchor transition-colors">Recent Discoveries</a></li>
-                                            <li className="header-link-items cursor-pointer" onClick={() => handleNavClick(4500)}><a className="header-link-item-anchor transition-colors">Community</a></li>
-                                            <li className="header-link-items cursor-pointer" onClick={() => handleNavClick(5725)}><a className="header-link-item-anchor transition-colors">Get Started</a></li>
-                                        </ul>
-                                    </div>
-                                )}
-                            </div>
-                        } */}
-                        {/* {mobileNavbarOpen && (
-                            <div className={`mobile-navbar ${isClosing ? "mobile-navbar-closing" : ""}`}>
-                                <ul className="mt-15 space-y-10 flex flex-col items-center text-white">
-                                    {authenticated ? (
-                                        <>
-                                            {protectedLinks.map((item) => (
-                                                <li key={item.path}>
-
-                                                    <NavLink
-                                                        to={item.path}
-                                                        className="header-link-items cursor-pointer header-link-item-anchor"
-                                                        onClick={() => openMobileNavbarHandler()}
-                                                    >
-                                                        {item.label}
-                                                    </NavLink>
-                                                </li>
-                                            ))}
-                                        </>
-                                    ) : (
-                                        <>
-                                            <li className="cursor-pointer" onClick={() => handleNavClick(0)}>Home</li>
-                                            <li className="cursor-pointer" onClick={() => handleNavClick(900)}>Featured Discoveries</li>
-                                            <li className="cursor-pointer" onClick={() => handleNavClick(1540)}>How it works</li>
-                                            <li className="cursor-pointer" onClick={() => handleNavClick(2140)}>Recent Discoveries</li>
-                                            <li className="cursor-pointer" onClick={() => handleNavClick(2940)}>Community</li>
-                                            <li className="cursor-pointer" onClick={() => handleNavClick(3570)}>Get Started</li>
-                                        </>
-                                    )}
-                                </ul>
-                            </div>
-                        )} */}
                         {mobileNavbarOpen && (
                             <div className={`mobile-navbar ${isClosing ? "mobile-navbar-closing" : ""}`}>
                                 <ul className="mt-6 space-y-8 flex flex-col items-center text-white">
                                     {authenticated ? (
-                                        // Authenticated: show protected app routes (mobile)
                                         <>
                                             {protectedLinks.map((item) => (
                                                 <li key={item.path} className="w-full text-center">
@@ -234,7 +168,6 @@ const Nav: React.FC<NavProps> = ({ scrollToSection }) => {
                                                         className="block w-full py-4 header-link-item-anchor"
                                                         onClick={() => {
                                                             openMobileNavbarHandler();
-                                                            // optionally close and keep user on route
                                                         }}
                                                     >
                                                         <div className="flex justify-center items-center gap-4">
@@ -245,10 +178,8 @@ const Nav: React.FC<NavProps> = ({ scrollToSection }) => {
                                                     </NavLink>
                                                 </li>
                                             ))}
-                                            {/* Keep Logout in top-right only (you said you removed it from mobile) */}
                                         </>
                                     ) : (
-                                        // Unauthenticated: show page scroll links inside mobile sidebar
                                         <>
                                             <li className="w-full text-center"><button className="w-full py-4" onClick={() => handleNavClick(90)}>Home</button></li>
                                             <li className="w-full text-center"><button className="w-full py-4" onClick={() => handleNavClick(1200)}>Featured Discoveries</button></li>
