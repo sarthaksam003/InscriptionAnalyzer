@@ -67,8 +67,16 @@
     background-position: fixed;
 }
 
-@media screen and (max-width: 769px) {
-    .root-background {
-        background-image: none;
-    }
+/* Portrait: small width */
+@media screen and (max-width: 769px) and (orientation: portrait) {
+  .root-background {
+    background-image: none;
+  }
+}
+
+/* Landscape: small height */
+@media screen and (max-height: 769px) and (orientation: landscape) {
+  .root-background {
+    background-image: none;
+  }
 }
