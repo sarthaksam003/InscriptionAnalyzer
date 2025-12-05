@@ -19,6 +19,8 @@ const InfoCard = (props) => {
               {props.content.icon}
 
               <strong className='text-secondary-dark'>{props.content.title}</strong>
+              <p className='text-secondary-dark view-card-instruction-mob'>Tap to view more</p>
+
             </div>
           </div>
           <div className="front backdrop-blur-sm">

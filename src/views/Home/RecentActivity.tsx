@@ -17,8 +17,8 @@ const ReactActivity = () => {
                     <div className="lg:col-span-2">
                         <div className="flex items-center justify-between mb-8">
                             <h3 className="text-2xl font-bold text-secondary-dark">Recent Discoveries</h3>
-                            <NavLink to="/feed" className="text-blue-400 hover:text-blue-300 flex items-center" style={{color:"black"}}>
-                                View All <ChevronRight className="w-4 h-4 ml-1" />
+                            <NavLink to="/feed" className="text-orange-500 hover:text-orange-400 text-sm font-medium outline-none focus:outline-none cursor-pointer flex items-center">
+                                View All <ChevronRight className="text-orange-500 hover:text-orange-400 text-sm font-medium outline-none focus:outline-none cursor-pointer w-4 h-4 ml-1" />
                             </NavLink>
                         </div>
 
@@ -43,11 +43,11 @@ const ReactActivity = () => {
 
                     {/* Community Highlights */}
                     <div>
-                        <h3 className="text-2xl font-bold mb-8 text-primary-text" style={{color:"black"}}>Community Highlights</h3>
+                        <h3 className="text-2xl font-bold mb-8 text-primary-text" style={{ color: "black" }}>Community Highlights</h3>
 
                         <div className="card-styling bg-primary-text rounded-xl p-6 mb-6 border border-slate-700/50 backdrop-blur-sm">
                             <div className="flex items-center mb-4">
-                                <Star className="w-6 h-6 text-yellow-400 mr-2" style={{color:"black"}}/>
+                                <Star className="w-6 h-6 text-yellow-400 mr-2" style={{ color: "black" }} />
                                 <h4 className="font-semibold">Top Contributor</h4>
                             </div>
                             <div className="flex items-center space-x-3 mb-3">
@@ -56,10 +56,10 @@ const ReactActivity = () => {
                                 </div>
                                 <div>
                                     <p className="font-medium">Dr. Rajesh Mehta</p>
-                                    <p className="text-sm text-slate-400" style={{color:"black"}}>89 contributions this month</p>
+                                    <p className="text-sm text-slate-400" style={{ color: "black" }}>89 contributions this month</p>
                                 </div>
                             </div>
-                            <p className="text-sm text-slate-300" style={{color:"black"}}>
+                            <p className="text-sm text-slate-300" style={{ color: "black" }}>
                                 "Specializing in Gupta period inscriptions with expertise in ancient Brahmi script."
                             </p>
                         </div>
@@ -72,15 +72,15 @@ const ReactActivity = () => {
                             <div className="space-y-3 text-primary-text/80" style={{ color: "black" }}>
                                 <div className="flex justify-between">
                                     <span className="text-sm">Chola Inscriptions</span>
-                                    <span className="text-green-400 text-sm" style={{ color: "#05DF72",fontWeight: "bold" }}>+24%</span>
+                                    <span className="text-green-400 text-sm" style={{ color: "#05DF72", fontWeight: "bold" }}>+24%</span>
                                 </div>
                                 <div className="flex justify-between">
                                     <span className="text-sm">Mauryan Scripts</span>
-                                    <span className="text-green-400 text-sm" style={{ color: "#05DF72",fontWeight: "bold" }}>+18%</span>
+                                    <span className="text-green-400 text-sm" style={{ color: "#05DF72", fontWeight: "bold" }}>+18%</span>
                                 </div>
                                 <div className="flex justify-between">
                                     <span className="text-sm">Rock Edicts</span>
-                                    <span className="text-green-400 text-sm" style={{ color: "#05DF72",fontWeight: "bold" }}>+15%</span>
+                                    <span className="text-green-400 text-sm" style={{ color: "#05DF72", fontWeight: "bold" }}>+15%</span>
                                 </div>
                             </div>
                         </div>

@@ -46,7 +46,8 @@
 }
 
 .navbar-list {
-    display: block;
+    display: flex;
+    align-items: center;
 }
 
 .header-links {
@@ -57,7 +58,6 @@
 }
 
 .header-link-items {
-    display: table-cell;
     position: relative;
     padding: 0;
 }
@@ -70,10 +70,10 @@
 
 .header-link-items a:after {
     background: none repeat scroll 0 0 transparent;
-    bottom: -10;
+    bottom: 0;
     content: "";
     display: block;
-    height: 2px;
+    height: 4px;
     left: 50%;
     position: absolute;
     background: #fff;
@@ -93,7 +93,7 @@
 
 }
 
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 769px) {
     .navbar-list {
         display: none;
     }

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ThumbsUp, MapPin, Calendar, Languages, BookOpen, Share2, Heart, Plus, MessageSquareWarning } from 'lucide-react';
+import { ThumbsUp, MapPin, Calendar, Languages, BookOpen, Share2, Heart, Plus, MessageSquareWarning, Star } from 'lucide-react';
 import StarRating from './StarRating';
 import CommentCard from './CommentCard';
 // import RatingModal from './RatingModal';
@@ -520,7 +520,9 @@ const InscriptionDetailsPage: React.FC = () => {
                             {/* Rating and Actions */}
                             <div className="flex sm:flex-row sm:items-center sm:justify-between gap-4">
                                 <div className="flex items-center gap-4">
-                                    {postToRender.rating && <StarRating rating={postToRender.rating} />}
+                                    <span className="inline-flex items-center gap-x-1.5 px-3 py-2 rounded-lg font-medium bg-teal-500 hover:bg-teal-600 text-white">
+                                        <Star />   {postToRender.rating && <StarRating rating={postToRender.rating} />}
+                                    </span>
                                 </div>
                                 <div className="flex gap-3">
                                     <button

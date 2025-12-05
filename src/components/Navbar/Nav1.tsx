@@ -1,13 +1,17 @@
 import React, { useState, useEffect } from "react";
+import { ReactNode } from "react";
 import logo from "@assets/Frame1.png"
 import { NavLink } from "react-router-dom";
 import { isAuthenticated, logout } from "@/utils/auth";
-import { Menu, X } from "lucide-react";
+import { Home, LogIn, LogOut, Menu, Newspaper, Upload, X, type LucideIcon } from "lucide-react";
 import meityLogo from "@assets/meitylogo2.png";
-
+import TravelExploreOutlinedIcon from '@mui/icons-material/TravelExploreOutlined';
+import DynamicFeedOutlinedIcon from '@mui/icons-material/DynamicFeedOutlined';
+import AccountBoxOutlinedIcon from '@mui/icons-material/AccountBoxOutlined';
 interface NavItem {
     path: string;
     label: string;
+    icon?: ReactNode;
     end?: boolean;
 }
 interface NavProps {
@@ -21,10 +25,10 @@ const Nav: React.FC<NavProps> = ({ scrollToSection }) => {
     const [isClosing, setIsClosing] = useState(false);
 
     const protectedLinks: NavItem[] = [
-        { path: "/home", label: "Home", end: true },
-        { path: "/feed", label: "Feed", end: true },
-        { path: "/upload", label: "Upload", end: true },
-        { path: "/profile", label: "Profile", end: true },
+        { path: "/home", label: "Home", end: true, icon: <Home /> },
+        { path: "/feed", label: "Feed", end: true, icon: <DynamicFeedOutlinedIcon /> },
+        { path: "/upload", label: "Upload", end: true, icon: <Upload /> },
+        { path: "/profile", label: "Profile", end: true, icon: <AccountBoxOutlinedIcon /> },
     ];
 
     const publicLinks: NavItem[] = [];
@@ -94,31 +98,35 @@ const Nav: React.FC<NavProps> = ({ scrollToSection }) => {
                     <nav className={`top-0 z-50 text-secondary-text navbar-shadow ${scrollPosition > 200 ? "navscrollbehavior" : "w-100C"}`} style={{ backgroundColor: "transparent" }} >
                         <div className=" mx-auto px-4 sm:px-6 lg:px-8">
                             <div className="flex items-center justify-between h-16 ">
-                                <div className="flex items-center space-x-3 nav-focus-styling">
-                                    {authenticated ? (<div className="hidden md:flex justify-start space-x-6 header-links header-link-items hide-these-mobile-view">
-                                        {linksToShow.map(({ path, label, end }) => (
-                                            <NavLink
-                                                key={path}
-                                                to={path}
-                                                end={end}
-                                                className={({ isActive }) =>
-                                                    `text-white transition-colors ${isActive ? "text-white border-b-2 font-semibold" : ""
-                                                    }`
-                                                }
-                                            >
-                                                {label}
-                                            </NavLink>
-                                        ))}
-                                    </div>
+                                <div className="flex items-center space-x-3 nav-focus-styling " style={{ height: "100%" }}>
+                                    {authenticated ? (
+                                        <div className="hidden md:flex justify-start space-x-6 header-links header-link-items hide-these-mobile-view " style={{ height: "100%" }}>
+                                            {protectedLinks.map(({ path, label, end, icon }) => (
+                                                <NavLink
+                                                    key={path}
+                                                    to={path}
+                                                    end={end}
+                                                    className={({ isActive }) =>
+                                                        `text-white transition-colors ${isActive ? "text-white border-b-4 font-semibold" : ""
+                                                        }`
+                                                    }
+                                                    style={{ height: "99%" }}
+                                                >
+                                                    <div className="flex gap-2 justify-center items-center" style={{ height: "100%" }}>
+                                                        {icon}{label}
+                                                    </div>
+                                                </NavLink>
+                                            ))}
+                                        </div>
                                     ) : (
-                                        <div className="pt-2 navbar-list" style={{ userSelect: "none" }}>
-                                            <ul className="space-y-2 flex-row text-white header-links" style={{ display: "flex", flexDirection: "row", gap: "1rem" }}>
-                                                <li className="header-link-items cursor-pointer" onClick={() => { scrollToSection(0) }}><a className="header-link-item-anchor transition-colors">Home</a></li>
-                                                <li className="header-link-items cursor-pointer" onClick={() => { scrollToSection(900) }}><a className="header-link-item-anchor transition-colors">Featured Discoveries</a></li>
-                                                <li className="header-link-items cursor-pointer" onClick={() => { scrollToSection(1540) }}><a className="header-link-item-anchor transition-colors">How it works</a></li>
-                                                <li className="header-link-items cursor-pointer" onClick={() => { scrollToSection(2140) }}><a className="header-link-item-anchor transition-colors">Recent Discoveries</a></li>
-                                                <li className="header-link-items cursor-pointer" onClick={() => { scrollToSection(2940) }}><a className="header-link-item-anchor transition-colors">Community</a></li>
-                                                <li className="header-link-items cursor-pointer" onClick={() => { scrollToSection(3570) }}><a className="header-link-item-anchor transition-colors">Get Started</a></li>
+                                        <div className="navbar-list" style={{ userSelect: "none", height: "100%" }}>
+                                            <ul className="space-y-2 flex-row text-white items-center" style={{ display: "flex", flexDirection: "row", gap: "1rem", height: "100%", }}>
+                                                <li className="header-links header-link-items cursor-pointer flex items-center" onClick={() => { scrollToSection(0) }} style={{ height: "100%" }}><a className="transition-colors flex items-center" style={{ height: "98%" }}>Home</a></li>
+                                                <li className="header-links header-link-items cursor-pointer flex items-center" onClick={() => { scrollToSection(900) }} style={{ height: "100%" }}><a className=" transition-colors flex items-center" style={{ height: "98%" }}>Featured Discoveries</a></li>
+                                                <li className="header-links header-link-items cursor-pointer flex items-center" onClick={() => { scrollToSection(1540) }} style={{ height: "100%" }}><a className=" transition-colors flex items-center" style={{ height: "98%" }}>How it works</a></li>
+                                                <li className="header-links header-link-items cursor-pointer flex items-center" onClick={() => { scrollToSection(2140) }} style={{ height: "100%" }}><a className=" transition-colors flex items-center" style={{ height: "98%" }}>Recent Discoveries</a></li>
+                                                <li className="header-links header-link-items cursor-pointer flex items-center" onClick={() => { scrollToSection(2940) }} style={{ height: "100%" }}><a className=" transition-colors flex items-center" style={{ height: "98%" }}>Community</a></li>
+                                                <li className="header-links header-link-items cursor-pointer flex items-center" onClick={() => { scrollToSection(3570) }} style={{ height: "100%" }}><a className=" transition-colors flex items-center" style={{ height: "98%" }}>Get Started</a></li>
                                             </ul>
                                         </div>)}
                                     {mobileNavbarOpen ? <X className='text-white' onClick={openMobileNavbarHandler} /> :
@@ -146,17 +154,18 @@ const Nav: React.FC<NavProps> = ({ scrollToSection }) => {
                                             <button
                                                 // onClick={logout}
                                                 onClick={() => ToggleAuthenticated(false)}
-                                                className="bg-primary-dark text-white border-2 border-white cursor-pointer hover:bg-primary/80 px-4 py-2 rounded-lg font-medium transition-colors"
+                                                className="flex items-center gap-2 bg-primary-dark text-white border-2 border-white cursor-pointer hover:bg-primary/80 pe-4 ps-3 py-2 rounded-lg font-medium transition-colors"
                                             >
-                                                Logout
+                                                <LogOut />Logout
                                             </button>
                                         )}
                                         {!authenticated && (
                                             <button
                                                 // onClick={logout}
                                                 onClick={() => ToggleAuthenticated(true)}
-                                                className="bg-primary-light border-2 border-white cursor-pointer text-primary-text hover:bg-primary/80 px-4 py-2 rounded-lg font-medium transition-colors"
+                                                className="flex items-center gap-2 bg-primary-light border-2 border-white cursor-pointer text-primary-text hover:bg-primary/80 pe-4 ps-3 py-2 rounded-lg font-medium transition-colors"
                                             >
+                                                <LogIn />
                                                 Login
                                             </button>
                                         )}
@@ -219,6 +228,7 @@ const Nav: React.FC<NavProps> = ({ scrollToSection }) => {
                                         <>
                                             {protectedLinks.map((item) => (
                                                 <li key={item.path} className="w-full text-center">
+
                                                     <NavLink
                                                         to={item.path}
                                                         className="block w-full py-4 header-link-item-anchor"
@@ -227,7 +237,11 @@ const Nav: React.FC<NavProps> = ({ scrollToSection }) => {
                                                             // optionally close and keep user on route
                                                         }}
                                                     >
-                                                        {item.label}
+                                                        <div className="flex justify-center items-center gap-4">
+
+                                                            {item.icon}
+                                                            {item.label}
+                                                        </div>
                                                     </NavLink>
                                                 </li>
                                             ))}

@@ -225,9 +225,19 @@
   display: none
 }
 
-@media screen and (max-width: 441px) {
+.view-card-instruction-mob {
+  display: none;
+}
+
+@media screen and (max-width: 769px) {
   .navbar-list {
     display: none !important;
+  }
+
+  .view-card-instruction-mob {
+    display: block;
+    font-size: 0.7rem !important;
+
   }
 
   .navbar-list-mob {

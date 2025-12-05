@@ -1,6 +1,7 @@
 import { Upload } from "lucide-react"
 import { NavLink } from "react-router-dom";
 import { Parallax } from 'react-parallax';
+import TravelExploreOutlinedIcon from '@mui/icons-material/TravelExploreOutlined';
 import parallaxBg from "@assets/parallaxImages/banner.png";
 import cdacRoundLogo from "@assets/cdacroundlogo.png";
 const HeroSection = () => {
@@ -40,11 +41,12 @@ const HeroSection = () => {
 
                                 {/* CTA Buttons */}
                                 <div className="flex flex-col sm:flex-row gap-4 justify-center text-primary-text">
-                                    <NavLink to="/upload" className="bg-primary px-8 py-4 rounded-xl font-semibold text-lg transition-all transform hover:scale-105 shadow-lg">
-                                        <Upload className="inline mr-2 w-5 h-5" />
+                                    <NavLink to="/upload" className="flex items-center gap-2 bg-primary px-8 py-4 rounded-xl font-semibold text-lg transition-all transform hover:scale-105 shadow-lg">
+                                        <Upload className="inline w-5 h-5" />
                                         Upload Inscription
                                     </NavLink>
-                                    <NavLink to="/feed" className="bg-slate-800/50 border border-slate-600 hover:bg-slate-700/50 px-8 py-4 rounded-xl font-semibold text-lg transition-all backdrop-blur-sm ">
+                                    <NavLink to="/feed" className="flex items-center gap-2 bg-slate-800/50 border border-slate-600 hover:bg-slate-700/50 px-8 py-4 rounded-xl font-semibold text-lg transition-all backdrop-blur-sm ">
+                                        <TravelExploreOutlinedIcon />
                                         Explore Collection
                                     </NavLink>
                                 </div>
@@ -86,11 +88,12 @@ const HeroSection = () => {
 
                                 {/* CTA Buttons */}
                                 <div className="flex flex-col sm:flex-row gap-4 justify-center text-primary-text">
-                                    <NavLink to="/upload" className="bg-primary px-8 py-4 rounded-xl font-semibold text-lg transition-all transform hover:scale-105 shadow-lg">
-                                        <Upload className="inline mr-2 w-5 h-5" />
+                                    <NavLink to="/upload" className="flex justify-center items-center gap-2 bg-primary px-8 py-4 rounded-xl font-semibold text-lg transition-all transform hover:scale-105 shadow-lg">
+                                        <Upload className="inline w-5 h-5" />
                                         Upload Inscription
                                     </NavLink>
-                                    <NavLink to="/feed" className="bg-slate-800/50 border border-slate-600 hover:bg-slate-700/50 px-8 py-4 rounded-xl font-semibold text-lg transition-all backdrop-blur-sm ">
+                                    <NavLink to="/feed" className="flex justify-center  items-center gap-2 bg-slate-800/50 border border-slate-600 hover:bg-slate-700/50 px-8 py-4 rounded-xl font-semibold text-lg transition-all backdrop-blur-sm ">
+                                        <TravelExploreOutlinedIcon />
                                         Explore Collection
                                     </NavLink>
                                 </div>

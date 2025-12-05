@@ -630,17 +630,21 @@ const EnhancedInscriptionUploader: React.FC = () => {
                     Tap to upload a photo of the inscription
                   </p>
                 </div>
-                <div className="flex gap-3">
+                <div className="flex justify-center gap-3">
                   <button
                     onClick={startCamera}
-                    className="flex-1 px-4 py-3 bg-primary transition-all transform hover:scale-105 shadow-lg cursor-pointer text-white rounded-lg font-medium transition"
+                    className="flex justify-center items-center gap-2 px-4 py-3 bg-primary transition-all transform hover:scale-105 shadow-lg cursor-pointer text-white rounded-lg font-medium transition"
+                    style={{ width: "100%" }}
                   >
+                    <Camera size={20}/>
                     Take Photo
                   </button>
                   <button
                     onClick={() => fileInputRef.current?.click()}
-                    className="flex-1 px-4 py-3 bg-gray-700 hover:bg-gray-600 text-white rounded-lg font-medium transition cursor-pointer"
+                    className="flex justify-center items-center gap-2 px-4 py-3 bg-gray-700 hover:bg-gray-600 text-white rounded-lg font-medium transition cursor-pointer"
+                    style={{ width: "100%" }}
                   >
+                    <Upload size={20}/>
                     Upload Image
                   </button>
                 </div>

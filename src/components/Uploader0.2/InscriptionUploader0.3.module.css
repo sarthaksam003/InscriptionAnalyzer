@@ -8,7 +8,7 @@
     width: 50%;
 }
 
-@media screen and (max-width: 441px) {
+@media screen and (max-width: 769px) {
     .add-inscription-container {
         width: 100%;
         flex-direction: column;
