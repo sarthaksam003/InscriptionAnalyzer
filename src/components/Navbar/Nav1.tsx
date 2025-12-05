@@ -250,12 +250,12 @@ const Nav: React.FC<NavProps> = ({ scrollToSection }) => {
                                     ) : (
                                         // Unauthenticated: show page scroll links inside mobile sidebar
                                         <>
-                                            <li className="w-full text-center"><button className="w-full py-4" onClick={() => handleNavClick(0)}>Home</button></li>
-                                            <li className="w-full text-center"><button className="w-full py-4" onClick={() => handleNavClick(900)}>Featured Discoveries</button></li>
-                                            <li className="w-full text-center"><button className="w-full py-4" onClick={() => handleNavClick(1540)}>How it works</button></li>
-                                            <li className="w-full text-center"><button className="w-full py-4" onClick={() => handleNavClick(2140)}>Recent Discoveries</button></li>
-                                            <li className="w-full text-center"><button className="w-full py-4" onClick={() => handleNavClick(2940)}>Community</button></li>
-                                            <li className="w-full text-center"><button className="w-full py-4" onClick={() => handleNavClick(3570)}>Get Started</button></li>
+                                            <li className="w-full text-center"><button className="w-full py-4" onClick={() => handleNavClick(90)}>Home</button></li>
+                                            <li className="w-full text-center"><button className="w-full py-4" onClick={() => handleNavClick(1200)}>Featured Discoveries</button></li>
+                                            <li className="w-full text-center"><button className="w-full py-4" onClick={() => handleNavClick(2140)}>How it works</button></li>
+                                            <li className="w-full text-center"><button className="w-full py-4" onClick={() => handleNavClick(3300)}>Recent Discoveries</button></li>
+                                            <li className="w-full text-center"><button className="w-full py-4" onClick={() => handleNavClick(4600)}>Community</button></li>
+                                            <li className="w-full text-center"><button className="w-full py-4" onClick={() => handleNavClick(6000)}>Get Started</button></li>
                                         </>
                                     )}
                                 </ul>
