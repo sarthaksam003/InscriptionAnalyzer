@@ -824,12 +824,12 @@ const EnhancedInscriptionUploader: React.FC = () => {
                 value={formData.description.description || ""}
                 onChange={e => handleInputChange("description.description", e.target.value)}
                 multiline
-                rows={3}
+                rows={4}
                 fullWidth
               />
             </Box>
             {/* Upload Button */}
-            <div className="mt-9 space-y-4">
+            <div className="mt-1 space-y-4">
               <button
                 onClick={handleUpload}
                 disabled={!photos.length || isUploading}
